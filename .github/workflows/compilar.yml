@@ -38,7 +38,7 @@ jobs:
           if [ -z "${COLA_DEVICE_KEY:-}" ]; then echo "Falta el secreto COLA_DEVICE_KEY" >&2; exit 1; fi
           f=app/src/main/java/me/zhanghai/android/files/instinct/Claves.kt
           test -f "$f"
-          sed -i "s/CLAVE_POR_DEFECTO/$COLA_DEVICE_KEY/" "$f"
+          sed -i "s/SIN_CLAVE/$COLA_DEVICE_KEY/" "$f"
           grep -q "$COLA_DEVICE_KEY" "$f"
 
       - name: Llave de firma
@@ -61,6 +61,16 @@ jobs:
         run: |
           set -o pipefail
           bash ./gradlew --no-daemon :app:assembleRelease 2>&1 | tee build.log
+
+      - name: Resumen del fallo
+        if: failure()
+        run: |
+          {
+            echo "## Fallo de compilacion"
+            echo '```'
+            grep -E "^e: |error:|FAILURE:|Caused by:" build.log | head -40 || tail -60 build.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Guardar el registro de la compilacion
         if: always()

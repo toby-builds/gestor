@@ -47,7 +47,7 @@ object Cola {
             requestMethod = metodo
             connectTimeout = ESPERA_CONEXION_MS
             readTimeout = ESPERA_LECTURA_MS
-            setRequestProperty("x-clave", Claves.CLAVE_POR_DEFECTO)
+            setRequestProperty("x-clave", Claves.CLAVE_APARATO)
             setRequestProperty("accept", "application/json")
             if (cuerpo != null) {
                 doOutput = true
