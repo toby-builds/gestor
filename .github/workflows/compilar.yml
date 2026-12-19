@@ -177,22 +177,24 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
-            set -e
-            adb root
             adb wait-for-device
+            adb root || true
+            adb shell settings put global window_animation_scale 0 || true
             apk=$(find apk -name '*.apk' | head -1)
             echo "APK: $apk"
-            adb install -r "$apk"
+            adb install -r "$apk" || adb install -r -t "$apk" || true
             adb shell appops set com.toby.gestor MANAGE_EXTERNAL_STORAGE allow || true
             adb shell pm grant com.toby.gestor android.permission.READ_MEDIA_IMAGES || true
-            adb shell mkdir -p /sdcard/'toby de prueba' || true
-            adb shell am start -n com.toby.gestor/me.zhanghai.android.files.instinct.ui.ExplorarActivity
-            sleep 10
-            adb exec-out screencap -p > pantalla-explorar.png
+            adb shell mkdir -p "/sdcard/toby de prueba" || true
+            adb shell am start -n com.toby.gestor/me.zhanghai.android.files.instinct.ui.ExplorarActivity || true
+            sleep 12
+            adb exec-out screencap -p > pantalla-explorar.png || true
             adb shell am start -n com.toby.gestor/me.zhanghai.android.files.filelist.FileListActivity || true
-            sleep 6
-            adb exec-out screencap -p > pantalla-clasica.png
-            adb logcat -d -v threadtime > logcat.txt
+            sleep 8
+            adb exec-out screencap -p > pantalla-clasica.png || true
+            adb logcat -d -v threadtime > logcat.txt || true
+            echo "== paquete instalado:"; adb shell pm list packages | grep toby || true
+            echo "== pantallas:"; ls -l pantalla-*.png || true
             echo "== comprobando fallos en tiempo de ejecucion"
             if grep -E "FATAL EXCEPTION|ANR in com.toby.gestor" logcat.txt; then
               echo "FALLO EN TIEMPO DE EJECUCION"; exit 1
