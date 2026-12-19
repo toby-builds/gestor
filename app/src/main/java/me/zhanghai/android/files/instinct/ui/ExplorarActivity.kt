@@ -346,11 +346,11 @@ class ExplorarActivity : ComponentActivity() {
         ascendente: Boolean
     ): List<ElementoCarpetaUi> {
         val comparador: Comparator<ElementoCarpetaUi> = when (criterio) {
-            CriterioOrdenCarpeta.NOMBRE -> compareBy { it.nombre.lowercase(Locale.ROOT) }
-            CriterioOrdenCarpeta.TIPO -> compareBy { it.extension }.thenBy { it.nombre.lowercase(Locale.ROOT) }
-            CriterioOrdenCarpeta.FECHA -> compareBy { it.ultimaModificacionMs }
-            CriterioOrdenCarpeta.TAMANO -> compareBy { it.tamanoBytes }
-            CriterioOrdenCarpeta.ETIQUETAS -> compareBy { it.etiquetaNombre ?: "" }
+            CriterioOrdenCarpeta.NOMBRE -> compareBy<ElementoCarpetaUi> { it.nombre.lowercase(Locale.ROOT) }
+            CriterioOrdenCarpeta.TIPO -> compareBy<ElementoCarpetaUi> { it.extension }.thenBy { it.nombre.lowercase(Locale.ROOT) }
+            CriterioOrdenCarpeta.FECHA -> compareBy<ElementoCarpetaUi> { it.ultimaModificacionMs }
+            CriterioOrdenCarpeta.TAMANO -> compareBy<ElementoCarpetaUi> { it.tamanoBytes }
+            CriterioOrdenCarpeta.ETIQUETAS -> compareBy<ElementoCarpetaUi> { it.etiquetaNombre ?: "" }
         }
         val ordenados = elementos.sortedWith(comparador)
         return if (ascendente) ordenados else ordenados.reversed()

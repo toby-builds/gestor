@@ -367,7 +367,7 @@ private fun CabeceraCarpeta(
 }
 
 @Composable
-private fun MenuMasCarpeta(
+private fun androidx.compose.foundation.layout.BoxScope.MenuMasCarpeta(
     estado: EstadoCarpetaAbiertaUi,
     mostrarSubOrden: Boolean,
     onToggleSubOrden: () -> Unit,
