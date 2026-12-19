@@ -82,6 +82,24 @@ PY
           cat /tmp/fallo.json
           curl -s -X POST -H "x-clave: $COLA_DEVICE_KEY" -H 'content-type: application/json' --data @/tmp/fallo.json https://archivos-cola.cesarronier.workers.dev/recibo
 
+      - name: Publicar el registro del fallo en la rama registro
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f build.log ]; then echo 'sin build.log'; exit 0; fi
+          grep -E '^(e: |error:|FAILURE:|Caused by:|Unresolved reference|> Task .* FAILED)' build.log | tail -80 > /tmp/errores.txt || true
+          tail -c 200000 build.log > /tmp/cola.log || true
+          git config user.name compilador
+          git config user.email compilador@users.noreply.github.com
+          git checkout --orphan registro-tmp
+          git rm -rf --cached . >/dev/null
+          cp /tmp/errores.txt errores.txt
+          cp /tmp/cola.log registro.log
+          git add -f errores.txt registro.log
+          git commit -m "registro $(date -u +%Y-%m-%dT%H:%M)"
+          git push -f origin HEAD:registro
+
       - name: Resumen del fallo
         if: failure()
         run: |
