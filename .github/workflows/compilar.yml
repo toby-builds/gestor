@@ -62,6 +62,18 @@ jobs:
           set -o pipefail
           bash ./gradlew --no-daemon :app:assembleRelease 2>&1 | tee build.log
 
+      - name: Mandar el fallo a la cola
+        if: failure()
+        env:
+          COLA_DEVICE_KEY: ${{ secrets.COLA_DEVICE_KEY }}
+        run: |
+          {
+            printf '{"id":"fallo-%s","estado":"fallo","archivos":0,"bytes":0,"detalle":{"errores":' "$GITHUB_RUN_ID"
+            grep -E '^(e: |error:|FAILURE:|Caused by:|Unresolved reference|> Task .* FAILED)' build.log | tail -40 | jq -R -s -c 'split("\n")'
+            printf '}}'
+          } > /tmp/fallo.json
+          curl -s -X POST -H "x-clave: $COLA_DEVICE_KEY" -H 'content-type: application/json' --data @/tmp/fallo.json https://archivos-cola.cesarronier.workers.dev/recibo
+
       - name: Resumen del fallo
         if: failure()
         run: |
