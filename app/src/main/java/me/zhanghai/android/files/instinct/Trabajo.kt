@@ -58,13 +58,9 @@ object Trabajo {
                 }
             })
         }
+        // Regla de Toby: el trabajo interno (conteo, guardian, duplicados) se reporta a la cola
+        // en silencio. En el telefono solo aparece lo que pida una decision o una accion suya.
         Cola.enviarRecibo(orden.id, "hecha", conteo.archivos, conteo.bytes, detalle)
-        Avisos.mostrar(
-            context,
-            "Instinct: " + conteo.archivos + " APK de hoy",
-            Contador.formatearBytes(conteo.bytes) + " en total; " + conteo.permitidos +
-                " dentro de carpetas permitidas. No se borro nada."
-        )
     }
 
     private fun rechazar(orden: Orden, motivo: String) {
