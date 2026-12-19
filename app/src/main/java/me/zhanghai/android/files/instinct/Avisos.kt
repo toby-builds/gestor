@@ -30,7 +30,7 @@ object Avisos {
             null
         }
         val constructor = NotificationCompat.Builder(context, CANAL)
-            .setSmallIcon(android.R.drawable.stat_sys_download_done)
+            .setSmallIcon(me.zhanghai.android.files.R.drawable.ic_aviso)
             .setContentTitle(titulo)
             .setContentText(texto)
             .setStyle(NotificationCompat.BigTextStyle().bigText(texto))
