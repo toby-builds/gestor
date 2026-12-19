@@ -4,10 +4,30 @@ import android.os.Bundle
 import android.text.format.Formatter
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -15,60 +35,232 @@ import java.util.Locale
 import me.zhanghai.android.files.instinct.CarpetaEstiloLocal
 
 /**
- * Pantalla 1 de la replica: Explorar, tal como la tiene el Archivos de Apple.
- * Los datos salen del almacenamiento real del telefono; el motor del cascaron no se toca.
+ * La replica: Explorar, Carpeta abierta y Buscar, con la barra de pestanas abajo como en el
+ * Archivos de Apple. Los datos salen del almacenamiento real; el motor del cascaron no se toca.
  */
 class ExplorarActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            var estado by remember { mutableStateOf(estadoInicial()) }
-            ExplorarScreen(
-                estado = estado,
-                onAbrirBarraLateral = { estado = estado.copy(barraLateralAbierta = true) },
-                onCerrarBarraLateral = {
-                    estado = estado.copy(barraLateralAbierta = false, editandoBarraLateral = false)
-                },
-                onCambiarModoEdicionBarra = { estado = estado.copy(editandoBarraLateral = it) },
-                onSeleccionarElementoBarra = { el ->
-                    val ruta = el.ruta
-                    estado = if (ruta != null) {
-                        estado.copy(
-                            tituloPantalla = el.titulo,
-                            ubicacionActivaId = el.id,
-                            elementos = leerCarpeta(ruta),
-                            barraLateralAbierta = false,
-                            editandoBarraLateral = false
+            val colores = EstilosExplorar.Claro
+            var pestana by remember { mutableStateOf(PestanaRaiz.EXPLORAR) }
+            var enCarpeta by remember { mutableStateOf(false) }
+            var enBuscar by remember { mutableStateOf(false) }
+            var estadoExplorar by remember { mutableStateOf(estadoInicial()) }
+            var estadoCarpeta by remember { mutableStateOf(estadoCarpeta("/storage/emulated/0")) }
+            var estadoBuscar by remember { mutableStateOf(estadoBuscar("", "/storage/emulated/0", "En mi telefono")) }
+
+            Box(modifier = Modifier.fillMaxSize().background(colores.fondo)) {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    Box(modifier = Modifier.weight(1f)) {
+                        when {
+                            enBuscar -> BuscarScreen(
+                                estado = estadoBuscar,
+                                onCambiarConsulta = { texto ->
+                                    estadoBuscar = estadoBuscar.copy(
+                                        consulta = texto,
+                                        campoEnfocado = true,
+                                        tecladoVisible = true,
+                                        resultados = buscar(texto, estadoBuscar.ubicacionActualRuta)
+                                    )
+                                },
+                                onCambiarFoco = { enfocado ->
+                                    estadoBuscar = estadoBuscar.copy(
+                                        campoEnfocado = enfocado,
+                                        tecladoVisible = enfocado
+                                    )
+                                },
+                                onSeleccionarChip = { chip ->
+                                    estadoBuscar = estadoBuscar.copy(
+                                        chipActivoId = chip.id,
+                                        resultados = buscar(estadoBuscar.consulta, chip.rutaScope ?: estadoBuscar.ubicacionActualRuta)
+                                    )
+                                },
+                                onBuscar = { texto ->
+                                    estadoBuscar = estadoBuscar.copy(
+                                        consulta = texto,
+                                        campoEnfocado = false,
+                                        tecladoVisible = false,
+                                        verMasResultados = true,
+                                        resultados = buscar(texto, estadoBuscar.ubicacionActualRuta)
+                                    )
+                                },
+                                onLimpiarNuevaBusqueda = {
+                                    estadoBuscar = estadoBuscar.copy(
+                                        consulta = "",
+                                        resultados = emptyList(),
+                                        verMasResultados = false,
+                                        campoEnfocado = true,
+                                        tecladoVisible = true
+                                    )
+                                },
+                                onSeleccionarBusquedaReciente = { texto ->
+                                    estadoBuscar = estadoBuscar.copy(
+                                        consulta = texto,
+                                        resultados = buscar(texto, estadoBuscar.ubicacionActualRuta)
+                                    )
+                                },
+                                onAbrirResultado = { resultado ->
+                                    val padre = File(resultado.ruta).parent ?: "/storage/emulated/0"
+                                    estadoCarpeta = estadoCarpeta(padre)
+                                    enBuscar = false
+                                    enCarpeta = true
+                                }
+                            )
+                            enCarpeta -> CarpetaAbiertaScreen(
+                                estado = estadoCarpeta,
+                                onVolver = { enCarpeta = false },
+                                onAbrirBuscar = {
+                                    estadoBuscar = estadoBuscar.copy(
+                                        ubicacionActualRuta = estadoCarpeta.rutaCarpeta,
+                                        ubicacionActualTitulo = estadoCarpeta.tituloCarpeta,
+                                        campoEnfocado = true,
+                                        tecladoVisible = true
+                                    )
+                                    enBuscar = true
+                                },
+                                onCambiarBusqueda = { texto ->
+                                    estadoCarpeta = estadoCarpeta.copy(consultaBusqueda = texto)
+                                },
+                                onAbrirMenuMas = { abierto ->
+                                    estadoCarpeta = estadoCarpeta.copy(menuMasAbierto = abierto)
+                                },
+                                onEntrarSeleccion = { estadoCarpeta = estadoCarpeta.copy(modoSeleccion = true) },
+                                onSalirSeleccion = {
+                                    estadoCarpeta = estadoCarpeta.copy(modoSeleccion = false, seleccionadosIds = emptySet())
+                                },
+                                onToggleSeleccionElemento = { id ->
+                                    val actuales = estadoCarpeta.seleccionadosIds
+                                    estadoCarpeta = estadoCarpeta.copy(
+                                        seleccionadosIds = if (actuales.contains(id)) actuales - id else actuales + id
+                                    )
+                                },
+                                onNuevaCarpeta = {
+                                    val nueva = File(estadoCarpeta.rutaCarpeta, "Sin titulo")
+                                    if (!nueva.exists()) nueva.mkdirs()
+                                    estadoCarpeta = estadoCarpeta(estadoCarpeta.rutaCarpeta)
+                                },
+                                onEscanearDocumentos = {},
+                                onConectarServidor = {},
+                                onCambiarModoVista = { modo ->
+                                    estadoCarpeta = estadoCarpeta.copy(modoVista = modo)
+                                },
+                                onOrdenarPor = { criterio ->
+                                    estadoCarpeta = estadoCarpeta.copy(
+                                        criterioOrden = criterio,
+                                        elementos = ordenar(estadoCarpeta.elementos, criterio, estadoCarpeta.ordenAscendente)
+                                    )
+                                },
+                                onAbrirOpcionesVisualizacion = {},
+                                onAbrirElemento = { elemento ->
+                                    if (elemento.esCarpeta) {
+                                        estadoCarpeta = estadoCarpeta(elemento.ruta)
+                                    }
+                                },
+                                onMantenerElemento = { elemento ->
+                                    estadoCarpeta = estadoCarpeta.copy(elementoHoja = elemento)
+                                },
+                                onCerrarHoja = { estadoCarpeta = estadoCarpeta.copy(elementoHoja = null) },
+                                onAccionHoja = { _, _ -> estadoCarpeta = estadoCarpeta.copy(elementoHoja = null) },
+                                onAccionLoteCompartir = {},
+                                onAccionLoteMover = {},
+                                onAccionLoteKoofr = {},
+                                onSolicitarEliminarLote = { lote ->
+                                    estadoCarpeta = estadoCarpeta.copy(confirmarEliminar = lote)
+                                },
+                                onConfirmarEliminar = { lote ->
+                                    for (elemento in lote) {
+                                        val archivo = File(elemento.ruta)
+                                        if (archivo.isDirectory) archivo.deleteRecursively() else archivo.delete()
+                                    }
+                                    estadoCarpeta = estadoCarpeta(estadoCarpeta.rutaCarpeta)
+                                },
+                                onCancelarEliminar = {
+                                    estadoCarpeta = estadoCarpeta.copy(confirmarEliminar = emptyList())
+                                }
+                            )
+                            else -> ExplorarScreen(
+                                estado = estadoExplorar,
+                                onAbrirBarraLateral = { estadoExplorar = estadoExplorar.copy(barraLateralAbierta = true) },
+                                onCerrarBarraLateral = {
+                                    estadoExplorar = estadoExplorar.copy(
+                                        barraLateralAbierta = false,
+                                        editandoBarraLateral = false
+                                    )
+                                },
+                                onCambiarModoEdicionBarra = {
+                                    estadoExplorar = estadoExplorar.copy(editandoBarraLateral = it)
+                                },
+                                onSeleccionarElementoBarra = { el ->
+                                    val ruta = el.ruta
+                                    estadoExplorar = if (ruta != null) {
+                                        estadoExplorar.copy(
+                                            tituloPantalla = el.titulo,
+                                            ubicacionActivaId = el.id,
+                                            elementos = leerCarpeta(ruta),
+                                            barraLateralAbierta = false,
+                                            editandoBarraLateral = false
+                                        )
+                                    } else {
+                                        estadoExplorar.copy(barraLateralAbierta = false, editandoBarraLateral = false)
+                                    }
+                                },
+                                onMoverFavorito = { desde, hasta ->
+                                    val lista = estadoExplorar.favoritos.toMutableList()
+                                    if (desde in lista.indices && hasta in lista.indices) {
+                                        val item = lista.removeAt(desde)
+                                        lista.add(hasta, item)
+                                        estadoExplorar = estadoExplorar.copy(favoritos = lista)
+                                    }
+                                },
+                                onOcultarUbicacion = { id ->
+                                    estadoExplorar = estadoExplorar.copy(
+                                        ubicaciones = estadoExplorar.ubicaciones.filterNot { it.id == id }
+                                    )
+                                },
+                                onCambiarBusqueda = { texto ->
+                                    estadoExplorar = estadoExplorar.copy(consultaBusqueda = texto)
+                                },
+                                onAbrirMenuMas = { estadoExplorar = estadoExplorar.copy(menuMasAbierto = it) },
+                                onCambiarModoVista = { estadoExplorar = estadoExplorar.copy(modoVista = it) },
+                                onAbrirElemento = { elemento ->
+                                    if (elemento.esCarpeta) {
+                                        estadoCarpeta = estadoCarpeta(elemento.ruta)
+                                        enCarpeta = true
+                                    }
+                                },
+                                onMantenerElemento = {}
+                            )
+                        }
+                    }
+                    if (!enBuscar) {
+                        BarraPestanasApple(
+                            actual = pestana,
+                            colores = colores,
+                            onElegir = { elegida ->
+                                pestana = elegida
+                                enCarpeta = false
+                                if (elegida == PestanaRaiz.RECIENTES) {
+                                    estadoExplorar = estadoExplorar.copy(
+                                        tituloPantalla = "Recientes",
+                                        elementos = recientes()
+                                    )
+                                }
+                                if (elegida == PestanaRaiz.EXPLORAR) {
+                                    estadoExplorar = estadoInicial()
+                                }
+                                if (elegida == PestanaRaiz.COMPARTIDOS) {
+                                    estadoExplorar = estadoExplorar.copy(
+                                        tituloPantalla = "Compartidos",
+                                        elementos = emptyList()
+                                    )
+                                }
+                            }
                         )
-                    } else {
-                        estado.copy(barraLateralAbierta = false, editandoBarraLateral = false)
                     }
-                },
-                onMoverFavorito = { desde, hasta ->
-                    val lista = estado.favoritos.toMutableList()
-                    if (desde in lista.indices && hasta in lista.indices) {
-                        val item = lista.removeAt(desde)
-                        lista.add(hasta, item)
-                        estado = estado.copy(favoritos = lista)
-                    }
-                },
-                onOcultarUbicacion = { id ->
-                    estado = estado.copy(ubicaciones = estado.ubicaciones.filterNot { it.id == id })
-                },
-                onCambiarBusqueda = { estado = estado.copy(consultaBusqueda = it) },
-                onAbrirMenuMas = { estado = estado.copy(menuMasAbierto = it) },
-                onCambiarModoVista = { estado = estado.copy(modoVista = it) },
-                onAbrirElemento = { elemento ->
-                    if (elemento.esCarpeta) {
-                        estado = estado.copy(
-                            tituloPantalla = elemento.nombre,
-                            elementos = leerCarpeta(elemento.ruta)
-                        )
-                    }
-                },
-                onMantenerElemento = {}
-            )
+                }
+            }
         }
     }
 
@@ -103,25 +295,191 @@ class ExplorarActivity : ComponentActivity() {
     private fun leerCarpeta(ruta: String): List<ElementoExplorar> {
         val carpeta = File(ruta)
         val hijos = carpeta.listFiles() ?: return emptyList()
-        val formatoFecha = SimpleDateFormat("d MMM", Locale.getDefault())
         return hijos
+            .filterNot { it.isHidden }
             .sortedWith(compareByDescending<File> { it.isDirectory }.thenBy { it.name.lowercase() })
-            .take(400)
+            .take(500)
             .map { archivo ->
-                val detalle = if (archivo.isDirectory) {
-                    val cuantos = archivo.listFiles()?.size ?: 0
-                    "Carpeta · " + cuantos + " elementos"
-                } else {
-                    Formatter.formatShortFileSize(this, archivo.length()) + " · " +
-                        formatoFecha.format(Date(archivo.lastModified()))
-                }
                 ElementoExplorar(
                     id = archivo.absolutePath,
                     nombre = archivo.name,
                     ruta = archivo.absolutePath,
                     esCarpeta = archivo.isDirectory,
-                    detalle = detalle
+                    detalle = detalle(archivo)
                 )
             }
+    }
+
+    private fun estadoCarpeta(ruta: String): EstadoCarpetaAbiertaUi {
+        val carpeta = File(ruta)
+        val hijos = carpeta.listFiles() ?: emptyArray()
+        val elementos = hijos
+            .filterNot { it.isHidden }
+            .map { archivo ->
+                val extension = archivo.name.substringAfterLast('.', "").lowercase(Locale.ROOT)
+                ElementoCarpetaUi(
+                    id = archivo.absolutePath,
+                    nombre = archivo.name,
+                    ruta = archivo.absolutePath,
+                    esCarpeta = archivo.isDirectory,
+                    esComprimido = extension in setOf("zip", "rar", "7z", "tar", "gz", "xz"),
+                    esVideo = extension in setOf("mp4", "mkv", "mov", "webm", "3gp"),
+                    detalle = detalle(archivo),
+                    metadatoDerecha = if (archivo.isDirectory) "" else Formatter.formatShortFileSize(
+                        this, archivo.length()
+                    ),
+                    tamanoBytes = if (archivo.isDirectory) 0L else archivo.length(),
+                    ultimaModificacionMs = archivo.lastModified(),
+                    extension = extension
+                )
+            }
+        return EstadoCarpetaAbiertaUi(
+            rutaCarpeta = carpeta.absolutePath,
+            tituloCarpeta = if (carpeta.absolutePath == "/storage/emulated/0") "En mi telefono" else carpeta.name,
+            elementos = ordenar(elementos, CriterioOrdenCarpeta.NOMBRE, true)
+        )
+    }
+
+    private fun ordenar(
+        elementos: List<ElementoCarpetaUi>,
+        criterio: CriterioOrdenCarpeta,
+        ascendente: Boolean
+    ): List<ElementoCarpetaUi> {
+        val comparador: Comparator<ElementoCarpetaUi> = when (criterio) {
+            CriterioOrdenCarpeta.NOMBRE -> compareBy { it.nombre.lowercase(Locale.ROOT) }
+            CriterioOrdenCarpeta.TIPO -> compareBy { it.extension }.thenBy { it.nombre.lowercase(Locale.ROOT) }
+            CriterioOrdenCarpeta.FECHA -> compareBy { it.ultimaModificacionMs }
+            CriterioOrdenCarpeta.TAMANO -> compareBy { it.tamanoBytes }
+            CriterioOrdenCarpeta.ETIQUETAS -> compareBy { it.etiquetaNombre ?: "" }
+        }
+        val ordenados = elementos.sortedWith(comparador)
+        return if (ascendente) ordenados else ordenados.reversed()
+    }
+
+    private fun estadoBuscar(consulta: String, ruta: String, titulo: String): EstadoBuscarUi = EstadoBuscarUi(
+        consulta = consulta,
+        ubicacionActualTitulo = titulo,
+        ubicacionActualRuta = ruta,
+        chipsAmbito = listOf(
+            ChipAmbitoBusqueda("ambito_recientes", "Recientes", AmbitoBusqueda.RECIENTES, rutaScope = ruta),
+            ChipAmbitoBusqueda("ambito_ubicacion", titulo, AmbitoBusqueda.UBICACION_ACTUAL, rutaScope = ruta)
+        ) + CarpetaEstiloLocal.coloresEtiqueta.mapIndexed { i, (nombre, hex) ->
+            ChipAmbitoBusqueda("ambito_etiqueta_$i", nombre, AmbitoBusqueda.ETIQUETA, colorHex = hex, rutaScope = ruta)
+        },
+        busquedasRecientes = emptyList()
+    )
+
+    private fun buscar(consulta: String, ruta: String): List<ResultadoBusquedaUi> {
+        if (consulta.isBlank()) return emptyList()
+        val texto = consulta.lowercase(Locale.ROOT)
+        val salida = mutableListOf<ResultadoBusquedaUi>()
+        recorrerBusqueda(File(ruta), texto, salida, 0)
+        return salida.take(300)
+    }
+
+    private fun recorrerBusqueda(
+        carpeta: File,
+        texto: String,
+        salida: MutableList<ResultadoBusquedaUi>,
+        profundidad: Int
+    ) {
+        if (profundidad > 6 || salida.size >= 300) return
+        val hijos = carpeta.listFiles() ?: return
+        for (hijo in hijos) {
+            if (hijo.isHidden) continue
+            val nombre = hijo.name
+            if (nombre.lowercase(Locale.ROOT).contains(texto)) {
+                val extension = nombre.substringAfterLast('.', "").lowercase(Locale.ROOT)
+                salida.add(
+                    ResultadoBusquedaUi(
+                        id = hijo.absolutePath,
+                        nombre = nombre,
+                        ruta = hijo.absolutePath,
+                        rutaVisible = carpeta.absolutePath.replace("/storage/emulated/0", "En mi telefono"),
+                        esCarpeta = hijo.isDirectory,
+                        esVideo = extension in setOf("mp4", "mkv", "mov", "webm"),
+                        esComprimido = extension in setOf("zip", "rar", "7z", "tar"),
+                        extension = extension,
+                        detalle = detalle(hijo),
+                        ultimaModificacionMs = hijo.lastModified()
+                    )
+                )
+            }
+            if (hijo.isDirectory && !hijo.absolutePath.contains("/Android/")) {
+                recorrerBusqueda(hijo, texto, salida, profundidad + 1)
+            }
+        }
+    }
+
+    private fun recientes(): List<ElementoExplorar> {
+        val raiz = File("/storage/emulated/0")
+        val encontrados = mutableListOf<File>()
+        for (sub in listOf("DCIM", "Download", "Pictures", "Movies", "Documents")) {
+            val carpeta = File(raiz, sub)
+            carpeta.listFiles()?.let { encontrados.addAll(it.filterNot { f -> f.isHidden }) }
+        }
+        return encontrados
+            .sortedByDescending { it.lastModified() }
+            .take(200)
+            .map { archivo ->
+                ElementoExplorar(
+                    id = archivo.absolutePath,
+                    nombre = archivo.name,
+                    ruta = archivo.absolutePath,
+                    esCarpeta = archivo.isDirectory,
+                    detalle = detalle(archivo)
+                )
+            }
+    }
+
+    private fun detalle(archivo: File): String {
+        val formato = SimpleDateFormat("d MMM", Locale.getDefault())
+        return if (archivo.isDirectory) {
+            "Carpeta · " + (archivo.listFiles()?.size ?: 0) + " elementos"
+        } else {
+            Formatter.formatShortFileSize(this, archivo.length()) + " · " +
+                formato.format(Date(archivo.lastModified()))
+        }
+    }
+}
+
+@Composable
+private fun BarraPestanasApple(
+    actual: PestanaRaiz,
+    colores: ColoresAppleFiles,
+    onElegir: (PestanaRaiz) -> Unit
+) {
+    val items = listOf(
+        Triple(PestanaRaiz.RECIENTES, "Recientes", "🕘"),
+        Triple(PestanaRaiz.COMPARTIDOS, "Compartidos", "👥"),
+        Triple(PestanaRaiz.EXPLORAR, "Explorar", "📁")
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colores.superficie)
+            .height(56.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        for ((valor, etiqueta, icono) in items) {
+            val activo = valor == actual
+            Column(
+                modifier = Modifier
+                    .clickable { onElegir(valor) }
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                BasicText(text = icono, style = TextStyle(fontSize = 18.sp))
+                BasicText(
+                    text = etiqueta,
+                    style = TextStyle(
+                        fontSize = 11.sp,
+                        fontWeight = if (activo) FontWeight.SemiBold else FontWeight.Normal,
+                        color = if (activo) colores.acento else colores.textoSecundario
+                    )
+                )
+            }
+        }
     }
 }
