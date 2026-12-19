@@ -13,8 +13,8 @@ object GuardianConfig {
     private const val KEY_MODO_PRUEBA_30M = "modo_prueba_30m_hasta"
     private const val KEY_UMBRAL_ESPACIO = "umbral_espacio_pct"
 
-    /** Borrado habilitado por decision de Toby: el gestor tiene permiso sobre todo lo compartido. */
-    const val BORRADO_HABILITADO_EN_COMPILACION = true
+    /** Bandera dura de tanda 1: el borrado permanece apagado salvo activación explícita. */
+    const val BORRADO_HABILITADO_EN_COMPILACION = false
 
     val carpetasPermitidasPorDefecto: Set<String> by lazy {
         val root = Environment.getExternalStorageDirectory().absolutePath
