@@ -22,7 +22,7 @@ object Trabajo {
                 "contar" -> contar(context, orden)
                 "preparar_prueba" -> prepararPrueba(context, orden)
                 "borrar_prueba" -> borrarPrueba(context, orden)
-                "borrar" -> rechazar(orden, "el borrado general sigue apagado; solo existe la prueba en la carpeta toby de prueba")
+                "borrar" -> borrarGeneral(context, orden)
                 else -> rechazar(orden, "tipo de orden desconocido: " + orden.tipo)
             }
         }
@@ -123,6 +123,46 @@ object Trabajo {
             if (resultado.ok) "hecha" else "rechazada",
             resultado.archivos, resultado.bytes, detalle
         )
+    }
+
+
+    private fun borrarGeneral(context: Context, orden: Orden) {
+        if (!tieneAcceso(context)) {
+            Cola.enviarRecibo(
+                orden.id, "necesita_permiso", 0, 0L,
+                JSONObject().put("motivo", "falta el acceso a todos los archivos")
+            )
+            Avisos.mostrar(
+                context,
+                "Instinct necesita permiso",
+                "Toca aqui y dale \"Acceso a todos los archivos\" para poder borrar.",
+                abrirPermiso = true
+            )
+            return
+        }
+        if (!Claves.PERMITIR_BORRADO) {
+            rechazar(orden, "el borrado esta apagado en esta compilacion")
+            return
+        }
+        if (!orden.confirmado) {
+            rechazar(orden, "la orden de borrado no viene confirmada; no se toco nada")
+            return
+        }
+        if (orden.reglas.isEmpty()) {
+            rechazar(orden, "la orden de borrado no dice que borrar; no se toco nada")
+            return
+        }
+        val resultado = Borrado.ejecutar(orden.reglas, Claves.PERMITIR_PAPELERA)
+        val detalle = JSONObject().apply {
+            put("confirmada", true)
+            put("papelera", Claves.PERMITIR_PAPELERA)
+            put("total_archivos", resultado.archivos)
+            put("total_bytes", resultado.bytes)
+            put("recortado", resultado.recortado)
+            put("archivos", JSONArray().apply { for (ruta in resultado.borrados) put(ruta) })
+            put("errores", JSONArray().apply { for (ruta in resultado.errores) put(ruta) })
+        }
+        Cola.enviarRecibo(orden.id, "hecha", resultado.archivos, resultado.bytes, detalle)
     }
 
     private fun rechazar(orden: Orden, motivo: String) {

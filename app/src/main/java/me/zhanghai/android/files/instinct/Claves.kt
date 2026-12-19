@@ -9,7 +9,10 @@ object Claves {
     const val URL_BASE = "https://archivos-cola.cesarronier.workers.dev"
     const val CLAVE_APARATO = "SIN_CLAVE"
     const val DISPOSITIVO = "tecno-pova-4"
-    // El borrado real se enciende en el paso 3 del plan. Hasta entonces, toda orden de borrar
-    // se devuelve rechazada con su motivo y no se toca ningun archivo.
-    const val PERMITIR_BORRADO = false
+    // Toby abrio el borrado general: el gestor tiene permiso para todo el almacenamiento
+    // compartido. Los candados que quedan: la orden la manda solo Instinct con confirmado=true,
+    // nunca se borran carpetas, y el recibo dice archivo por archivo lo que se borro.
+    const val PERMITIR_BORRADO = true
+    // Papelera interna: preparada y apagada hasta que Toby decida si quiere poder deshacer.
+    const val PERMITIR_PAPELERA = false
 }
