@@ -18,7 +18,7 @@ android {
     ndkVersion '30.0.16248370'
     defaultConfig {
         applicationId 'com.toby.gestor'
-        minSdk 23
+        minSdk 24
         // Not supporting the ACCESS_LOCAL_NETWORK runtime permission yet.
         //noinspection OldTargetApi
         targetSdk 36
