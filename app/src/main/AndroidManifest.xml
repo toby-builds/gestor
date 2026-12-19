@@ -61,6 +61,18 @@
         android:usesCleartextTraffic="true"
         tools:ignore="GoogleAppIndexingWarning,UnusedAttribute">
 
+        <!-- Replica de la pantalla Explorar, tal como la tiene el Archivos de Apple. -->
+        <activity
+            android:name="me.zhanghai.android.files.instinct.ui.ExplorarActivity"
+            android:exported="true"
+            android:label="Gestor (vista nueva)"
+            android:theme="@style/Theme.MaterialFiles">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name="me.zhanghai.android.files.filelist.FileListActivity"
             android:exported="true"

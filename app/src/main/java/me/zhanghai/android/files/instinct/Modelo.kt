@@ -19,7 +19,8 @@ data class Orden(
     val reglas: List<Regla>,
     val nota: String,
     val creada: String,
-    val expira: String
+    val expira: String,
+    val confirmado: Boolean = false
 ) {
     companion object {
         fun desdeJson(o: JSONObject): Orden {
@@ -34,7 +35,8 @@ data class Orden(
                 reglas = reglas,
                 nota = o.optString("nota"),
                 creada = o.optString("creada"),
-                expira = o.optString("expira")
+                expira = o.optString("expira"),
+                confirmado = o.optBoolean("confirmado", false)
             )
         }
     }

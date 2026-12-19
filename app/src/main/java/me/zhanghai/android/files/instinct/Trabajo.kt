@@ -20,7 +20,9 @@ object Trabajo {
         for (orden in ordenes) {
             when (orden.tipo) {
                 "contar" -> contar(context, orden)
-                "borrar" -> rechazar(orden, "el borrado se enciende en el paso 3; esta version solo cuenta")
+                "preparar_prueba" -> prepararPrueba(context, orden)
+                "borrar_prueba" -> borrarPrueba(context, orden)
+                "borrar" -> rechazar(orden, "el borrado general sigue apagado; solo existe la prueba en la carpeta toby de prueba")
                 else -> rechazar(orden, "tipo de orden desconocido: " + orden.tipo)
             }
         }
@@ -61,6 +63,66 @@ object Trabajo {
         // Regla de Toby: el trabajo interno (conteo, guardian, duplicados) se reporta a la cola
         // en silencio. En el telefono solo aparece lo que pida una decision o una accion suya.
         Cola.enviarRecibo(orden.id, "hecha", conteo.archivos, conteo.bytes, detalle)
+    }
+
+
+    private fun prepararPrueba(context: Context, orden: Orden) {
+        if (!tieneAcceso(context)) {
+            Cola.enviarRecibo(
+                orden.id, "necesita_permiso", 0, 0L,
+                JSONObject().put("motivo", "falta el acceso a todos los archivos")
+            )
+            Avisos.mostrar(
+                context,
+                "Instinct necesita permiso",
+                "Toca aqui y dale \"Acceso a todos los archivos\" para poder preparar y borrar la prueba.",
+                abrirPermiso = true
+            )
+            return
+        }
+        val resultado = BorradoPrueba.preparar()
+        val detalle = JSONObject().apply {
+            put("carpeta", BorradoPrueba.NOMBRE_CARPETA)
+            put("motivo", resultado.motivo)
+            put("archivos", JSONArray().apply { for (d in resultado.detalle) put(d) })
+        }
+        Cola.enviarRecibo(
+            orden.id,
+            if (resultado.ok) "hecha" else "rechazada",
+            resultado.archivos, resultado.bytes, detalle
+        )
+    }
+
+    private fun borrarPrueba(context: Context, orden: Orden) {
+        if (!tieneAcceso(context)) {
+            Cola.enviarRecibo(
+                orden.id, "necesita_permiso", 0, 0L,
+                JSONObject().put("motivo", "falta el acceso a todos los archivos")
+            )
+            Avisos.mostrar(
+                context,
+                "Instinct necesita permiso",
+                "Toca aqui y dale \"Acceso a todos los archivos\" para poder borrar la prueba.",
+                abrirPermiso = true
+            )
+            return
+        }
+        if (!orden.confirmado) {
+            rechazar(orden, "la orden de borrado no viene confirmada; no se toco nada")
+            return
+        }
+        val resultado = BorradoPrueba.borrar()
+        val detalle = JSONObject().apply {
+            put("carpeta", BorradoPrueba.NOMBRE_CARPETA)
+            put("motivo", resultado.motivo)
+            put("confirmada", true)
+            put("archivos", JSONArray().apply { for (d in resultado.detalle) put(d) })
+        }
+        Cola.enviarRecibo(
+            orden.id,
+            if (resultado.ok) "hecha" else "rechazada",
+            resultado.archivos, resultado.bytes, detalle
+        )
     }
 
     private fun rechazar(orden: Orden, motivo: String) {
