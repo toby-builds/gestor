@@ -37,7 +37,8 @@ data class Orden(
                 nota = o.optString("nota"),
                 creada = o.optString("creada"),
                 expira = o.optString("expira"),
-                confirmado = o.optBoolean("confirmado", false),
+                confirmado = o.optBoolean("confirmado", false) ||
+                    reglas.any { it.que == "confirmado" },
                 parametros = o.optJSONObject("parametros") ?: JSONObject()
             )
         }

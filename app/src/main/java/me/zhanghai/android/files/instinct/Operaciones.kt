@@ -33,8 +33,33 @@ object Operaciones {
 
     fun necesitaConfirmacion(tipo: String): Boolean = deEscritura.contains(tipo)
 
-    fun ejecutar(orden: Orden): Resultado {
+    /**
+     * Los parametros pueden venir en "parametros" o, si la cola todavia no guarda ese campo,
+     * en las reglas (que ya se guardan de siempre) y en la nota, que es donde va el texto a
+     * escribir. Asi la via general funciona sin depender de la version del servidor.
+     */
+    private fun parametrosDe(orden: Orden): JSONObject {
         val p = orden.parametros
+        if (p.length() > 0) return p
+        val salida = JSONObject()
+        val origenes = JSONArray()
+        val rutas = JSONArray()
+        for (regla in orden.reglas) {
+            when (regla.que) {
+                "ruta" -> if (!regla.ruta.isNullOrBlank()) salida.put("ruta", regla.ruta)
+                "destino" -> if (!regla.ruta.isNullOrBlank()) salida.put("destino", regla.ruta)
+                "origen" -> if (!regla.ruta.isNullOrBlank()) origenes.put(regla.ruta)
+                "borrar" -> if (!regla.ruta.isNullOrBlank()) rutas.put(regla.ruta)
+            }
+        }
+        if (origenes.length() > 0) salida.put("origenes", origenes)
+        if (rutas.length() > 0) salida.put("rutas", rutas)
+        if (orden.tipo == "escribir" && orden.nota.isNotEmpty()) salida.put("contenido", orden.nota)
+        return salida
+    }
+
+    fun ejecutar(orden: Orden): Resultado {
+        val p = parametrosDe(orden)
         return when (orden.tipo) {
             "listar" -> listar(p)
             "leer" -> leer(p)
@@ -190,7 +215,7 @@ object Operaciones {
     }
 
     private fun borrar(orden: Orden): Resultado {
-        val p = orden.parametros
+        val p = parametrosDe(orden)
         val rutas = p.optJSONArray("rutas")
         if (rutas != null && rutas.length() > 0) {
             var hechos = 0
