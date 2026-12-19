@@ -180,10 +180,10 @@ jobs:
             adb wait-for-device
             adb root || true
             adb shell settings put global window_animation_scale 0 || true
-            echo "== contenido del artefacto"; ls -lR apk || true
-            apk=$(find apk -name '*.apk' | head -1)
+            { echo "== contenido del artefacto"; ls -lR . | head -50; } | tee install.txt
+            apk=$(find . -name '*.apk' -not -path './.git/*' | head -1)
             echo "APK: $apk"
-            { adb install -r "$apk" || adb install -r -t "$apk" || adb install --user 0 -r "$apk"; } 2>&1 | tee install.txt || true
+            { adb install -r "$apk" || adb install -r -t "$apk" || adb install --user 0 -r "$apk"; } 2>&1 | tee -a install.txt || true
             echo "== paquetes toby:"; adb shell pm list packages | grep -i toby | tee paquetes.txt || true
             adb shell appops set com.toby.gestor MANAGE_EXTERNAL_STORAGE allow || true
             adb shell pm grant com.toby.gestor android.permission.READ_MEDIA_IMAGES || true
