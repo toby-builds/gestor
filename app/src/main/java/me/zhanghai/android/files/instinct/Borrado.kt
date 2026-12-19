@@ -59,7 +59,7 @@ object Borrado {
             if (!canonico.absolutePath.startsWith(raizRuta + File.separator)) continue
             if (intocables.any { canonico.absolutePath.startsWith(it + File.separator) }) continue
             val tamano = canonico.length()
-            val hecho = if (usarPapelera) Papelera.mover(canonico) else canonico.delete()
+            val hecho = if (usarPapelera) Papelera.mover(canonico) != null else canonico.delete()
             if (hecho) {
                 borrados++
                 bytes += tamano
