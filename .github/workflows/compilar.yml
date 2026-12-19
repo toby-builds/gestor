@@ -63,15 +63,23 @@ jobs:
           bash ./gradlew --no-daemon :app:assembleRelease 2>&1 | tee build.log
 
       - name: Mandar el fallo a la cola
-        if: failure()
+        if: always()
         env:
           COLA_DEVICE_KEY: ${{ secrets.COLA_DEVICE_KEY }}
         run: |
-          {
-            printf '{"id":"fallo-%s","estado":"fallo","archivos":0,"bytes":0,"detalle":{"errores":' "$GITHUB_RUN_ID"
-            grep -E '^(e: |error:|FAILURE:|Caused by:|Unresolved reference|> Task .* FAILED)' build.log | tail -40 | jq -R -s -c 'split("\n")'
-            printf '}}'
-          } > /tmp/fallo.json
+          if [ ! -f build.log ]; then echo "sin registro"; exit 0; fi
+          python3 - > /tmp/fallo.json <<'PY'
+import json, os, re
+lineas = []
+with open("build.log", encoding="utf-8", errors="replace") as f:
+    for l in f:
+        if re.match(r"^(e: |error:|FAILURE:|Caused by:|Unresolved reference|> Task .* FAILED)", l):
+            lineas.append(l.rstrip())
+print(json.dumps({"id": "fallo-" + os.environ.get("GITHUB_RUN_ID", "0"),
+                  "estado": "fallo", "archivos": 0, "bytes": 0,
+                  "detalle": {"errores": lineas[-40:]}}))
+PY
+          cat /tmp/fallo.json
           curl -s -X POST -H "x-clave: $COLA_DEVICE_KEY" -H 'content-type: application/json' --data @/tmp/fallo.json https://archivos-cola.cesarronier.workers.dev/recibo
 
       - name: Resumen del fallo
