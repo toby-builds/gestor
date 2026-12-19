@@ -8,8 +8,7 @@ import java.util.Locale
 
 /**
  * Papelera interna del gestor: en vez de borrar, mueve a una carpeta con la fecha y la vacia
- * a los N dias. Queda preparada y APAGADA (Claves.PERMITIR_PAPELERA = false) hasta que Toby
- * decida si quiere poder deshacer.
+ * a los 7 dias. Confirmada por Toby: nada se borra directo.
  */
 object Papelera {
 
@@ -21,15 +20,26 @@ object Papelera {
         return File(File(Environment.getExternalStorageDirectory(), NOMBRE), sello)
     }
 
-    fun mover(archivo: File): Boolean {
+    fun mover(archivo: File): File? {
         val destino = File(carpetaDelDia(), archivo.name)
         return try {
             destino.parentFile?.mkdirs()
-            if (destino.exists()) destino.delete()
-            archivo.renameTo(destino)
+            var objetivo = destino
+            var n = 1
+            while (objetivo.exists() && n < 500) {
+                objetivo = File(destino.parentFile, archivo.name + " (" + n + ")")
+                n++
+            }
+            if (archivo.renameTo(objetivo)) objetivo else null
         } catch (e: Exception) {
-            false
+            null
         }
+    }
+
+    fun fechaDePurga(): String {
+        val sello = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        val cuando = Date(System.currentTimeMillis() + DIAS * 24L * 60L * 60L * 1000L)
+        return sello.format(cuando)
     }
 
     fun vaciarViejas(): Int {

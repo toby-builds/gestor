@@ -13,6 +13,6 @@ object Claves {
     // compartido. Los candados que quedan: la orden la manda solo Instinct con confirmado=true,
     // nunca se borran carpetas, y el recibo dice archivo por archivo lo que se borro.
     const val PERMITIR_BORRADO = true
-    // Papelera interna: preparada y apagada hasta que Toby decida si quiere poder deshacer.
-    const val PERMITIR_PAPELERA = false
+    // Papelera interna confirmada por Toby: lo borrado va a la papelera 7 dias antes de irse.
+    const val PERMITIR_PAPELERA = true
 }
