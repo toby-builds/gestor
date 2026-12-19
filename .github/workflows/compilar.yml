@@ -180,9 +180,11 @@ jobs:
             adb wait-for-device
             adb root || true
             adb shell settings put global window_animation_scale 0 || true
+            echo "== contenido del artefacto"; ls -lR apk || true
             apk=$(find apk -name '*.apk' | head -1)
             echo "APK: $apk"
-            adb install -r "$apk" || adb install -r -t "$apk" || true
+            { adb install -r "$apk" || adb install -r -t "$apk" || adb install --user 0 -r "$apk"; } 2>&1 | tee install.txt || true
+            echo "== paquetes toby:"; adb shell pm list packages | grep -i toby | tee paquetes.txt || true
             adb shell appops set com.toby.gestor MANAGE_EXTERNAL_STORAGE allow || true
             adb shell pm grant com.toby.gestor android.permission.READ_MEDIA_IMAGES || true
             adb shell mkdir -p "/sdcard/toby de prueba" || true
@@ -212,6 +214,6 @@ jobs:
           git checkout --orphan capturas-tmp || true
           git rm -rf --cached . >/dev/null || true
           ls -l pantalla-explorar.png pantalla-clasica.png 2>/dev/null || true
-          git add -f pantalla-explorar.png pantalla-clasica.png logcat.txt 2>/dev/null || true
+          git add -f pantalla-explorar.png pantalla-clasica.png logcat.txt install.txt paquetes.txt 2>/dev/null || true
           git commit -m "captura de la prueba $(date -u +%Y-%m-%dT%H:%M)" || true
           git push -f origin HEAD:capturas || true
