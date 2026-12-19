@@ -90,6 +90,7 @@ jobs:
           if [ ! -f build.log ]; then echo "sin build.log"; exit 0; fi
           git config user.name compilador
           git config user.email compilador@users.noreply.github.com
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git checkout --orphan registro-tmp
           git rm -rf --cached . >/dev/null
           cp /tmp/errores.txt errores.txt || true
@@ -127,6 +128,7 @@ jobs:
           ls -l "$apk"
           git config user.name "compilador"
           git config user.email "compilador@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git checkout --orphan apk-tmp
           git rm -rf --cached . >/dev/null
           cp "$apk" gestor.apk
