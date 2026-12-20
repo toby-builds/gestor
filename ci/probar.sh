@@ -1,22 +1,45 @@
 #!/usr/bin/env bash
 # Prueba de la app en el emulador: instala, abre, captura y busca FATAL o ANR.
+# Todo lo que produce va a RUNNER_TEMP/prueba; el paso que publica copia de ahi.
 raiz="${GITHUB_WORKSPACE:-$(pwd)}"
 cd "$raiz" || true
-# Todo lo que produce la prueba va a una carpeta absoluta, para que el paso que
-# publica no dependa de en que directorio corre este script.
 dest="${RUNNER_TEMP:-/tmp}/prueba"
 mkdir -p "$dest"
 log="$dest/install.txt"
 : > "$log"
 exec >> "$log" 2>&1
 set -ex
+
+enviar() {
+  estado="$1"
+  if [ -z "${COLA_DEVICE_KEY:-}" ]; then return 0; fi
+  python3 -c '
+import json, os, sys
+estado = sys.argv[1]
+ruta = sys.argv[2]
+try:
+    texto = open(ruta, encoding="utf-8", errors="replace").read()
+except Exception:
+    texto = ""
+lineas = texto.splitlines()[-40:]
+print(json.dumps({"id": "prueba-" + os.environ.get("GITHUB_RUN_ID", "0"),
+                  "estado": estado, "archivos": 0, "bytes": 0,
+                  "detalle": {"lineas": lineas}}))
+' "$estado" "$log" > "$dest/recibo.json" || true
+  curl -s -X POST -H "x-clave: $COLA_DEVICE_KEY" -H 'content-type: application/json' \
+    --data @"$dest/recibo.json" https://archivos-cola.cesarronier.workers.dev/recibo || true
+}
+
+trap 'enviar fallo_prueba' ERR
+
 echo "pwd=$(pwd)"
 echo "raiz=$raiz"
+echo "dest=$dest"
 ls -l "$raiz" | head -25
 
 adb kill-server || true
 adb start-server || true
-adb wait-for-device || true
+adb wait-for-device
 adb root || true
 adb shell settings put global window_animation_scale 0 || true
 
@@ -56,3 +79,5 @@ if grep -E "FATAL EXCEPTION|ANR in com.toby.gestor" "$dest/logcat.txt"; then
   exit 1
 fi
 echo "sin FATAL ni ANR"
+trap - ERR
+enviar prueba_ok

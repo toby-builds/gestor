@@ -201,6 +201,8 @@ jobs:
 
       - name: Abrir la app en el emulador y sacar la captura
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          COLA_DEVICE_KEY: ${{ secrets.COLA_DEVICE_KEY }}
         with:
           api-level: 34
           target: default
