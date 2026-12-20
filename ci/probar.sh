@@ -42,7 +42,9 @@ ls -l "$raiz" | head -25
 
 adb kill-server || true
 adb start-server || true
-adb wait-for-device
+timeout 300 adb wait-for-device || { echo "el emulador no respondio"; exit 1; }
+timeout 300 bash -c 'until adb shell service check input | grep -q "found"; do sleep 2; done'
+timeout 300 bash -c 'until adb shell pm path android | grep -q package; do sleep 2; done'
 adb root || true
 adb shell settings put global window_animation_scale 0 || true
 
@@ -61,13 +63,13 @@ fi
 ls -l "$apk"
 sha256sum "$apk" || true
 
-adb install -r "$apk"
+timeout 300 adb install -r "$apk"
 adb shell pm list packages | grep -i toby || true
 adb shell appops set com.toby.gestor MANAGE_EXTERNAL_STORAGE allow || true
 adb shell pm grant com.toby.gestor android.permission.READ_MEDIA_IMAGES || true
 adb shell mkdir -p "/sdcard/toby de prueba" || true
 
-adb shell am start -n com.toby.gestor/me.zhanghai.android.files.instinct.ui.ExplorarActivity || true
+timeout 120 adb shell am start -n com.toby.gestor/me.zhanghai.android.files.instinct.ui.ExplorarActivity || true
 sleep 12
 adb exec-out screencap -p > "$dest/pantalla-explorar.png" || true
 adb shell am start -n com.toby.gestor/me.zhanghai.android.files.filelist.FileListActivity || true

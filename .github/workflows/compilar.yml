@@ -173,7 +173,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     needs: compilar
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - name: Descargar la fuente
         uses: actions/checkout@v5
@@ -194,6 +194,11 @@ jobs:
           echo "APK bajado: $apk"
           test -n "$apk"
           test -s "$apk"
+
+      - name: Reiniciar adb antes de lanzar el emulador
+        run: |
+          adb kill-server || true
+          adb start-server || true
 
       - name: Abrir KVM para el emulador
         run: |
