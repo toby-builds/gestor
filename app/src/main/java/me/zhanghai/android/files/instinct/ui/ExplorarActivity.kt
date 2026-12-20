@@ -4,7 +4,6 @@ import android.app.AlertDialog
 import android.os.Bundle
 import android.widget.EditText
 import android.text.format.Formatter
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -42,7 +41,7 @@ import me.zhanghai.android.files.instinct.PapeleraDatos
  * La replica: Explorar, Carpeta abierta y Buscar, con la barra de pestanas abajo como en el
  * Archivos de Apple. Los datos salen del almacenamiento real; el motor del cascaron no se toca.
  */
-class ExplorarActivity : ComponentActivity() {
+class ExplorarActivity : me.zhanghai.android.files.app.AppActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

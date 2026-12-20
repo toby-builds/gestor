@@ -10,7 +10,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
-class GuardianAjustesActivity : AppCompatActivity() {
+class GuardianAjustesActivity : me.zhanghai.android.files.app.AppActivity() {
 
     private lateinit var etPermitidas: EditText
     private lateinit var etIntocablesExtra: EditText

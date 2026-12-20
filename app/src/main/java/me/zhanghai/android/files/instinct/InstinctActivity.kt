@@ -18,7 +18,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.coroutines.launch
 
-class InstinctActivity : AppCompatActivity() {
+class InstinctActivity : me.zhanghai.android.files.app.AppActivity() {
 
     private lateinit var tvEstadoBandera: TextView
     private lateinit var tvOrigen: TextView
