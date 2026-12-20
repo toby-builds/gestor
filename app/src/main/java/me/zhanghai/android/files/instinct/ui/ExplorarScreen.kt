@@ -8,6 +8,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,9 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -51,7 +49,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 @Composable
 fun ExplorarScreen(
@@ -76,6 +73,7 @@ fun ExplorarScreen(
     modifier: Modifier = Modifier,
     colores: ColoresAppleFiles = if (isSystemInDarkTheme()) EstilosExplorar.Oscuro else EstilosExplorar.Claro
 ) {
+    val margen = EstilosExplorar.Geometria.margenLateral
     val ubicacionesTarjeta = remember(estado.ubicaciones, estado.recientementeEliminados) {
         val base = estado.ubicaciones.filterNot { it.esEliminados }
         base + estado.recientementeEliminados
@@ -90,12 +88,11 @@ fun ExplorarScreen(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = 8.dp, bottom = 104.dp)
         ) {
-            // Cabecera: volver izquierda, selector carpeta centro, botón circular "⋯" derecha
             item {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                        .padding(horizontal = margen, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(
@@ -121,7 +118,7 @@ fun ExplorarScreen(
                         TextoExplorar(
                             text = estado.carpetaActualTitulo,
                             color = colores.textoPrincipal,
-                            style = EstilosExplorar.Tipografia.filaTitulo.copy(fontWeight = FontWeight.SemiBold),
+                            style = EstilosExplorar.Tipografia.tituloPantalla,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -143,28 +140,22 @@ fun ExplorarScreen(
                 }
             }
 
-            // Título grande "Explorar" (~34 pt)
             item {
                 TextoExplorar(
                     text = estado.tituloPantalla,
                     color = colores.textoPrincipal,
-                    style = TextStyle(
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 34.sp,
-                        lineHeight = 40.sp
-                    ),
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+                    style = EstilosExplorar.Tipografia.tituloGrande,
+                    modifier = Modifier.padding(horizontal = margen, vertical = 6.dp)
                 )
             }
 
-            // Buscador suelto bajo el título, con lupa a la izquierda y micrófono a la derecha
             item {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 6.dp)
-                        .height(40.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .padding(horizontal = margen, vertical = 6.dp)
+                        .height(EstilosExplorar.Geometria.altoBuscador)
+                        .clip(EstilosExplorar.FormaCampo)
                         .background(colores.superficie)
                         .padding(horizontal = 12.dp),
                     contentAlignment = Alignment.CenterStart
@@ -198,7 +189,6 @@ fun ExplorarScreen(
                 }
             }
 
-            // Sección Ubicaciones (plegable + tarjeta blanca redondeada con ">" a la derecha)
             item {
                 Row(
                     modifier = Modifier
@@ -224,10 +214,10 @@ fun ExplorarScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp)
-                            .clip(RoundedCornerShape(14.dp))
+                            .padding(horizontal = margen)
+                            .clip(RoundedCornerShape(EstilosExplorar.Geometria.radioTarjeta))
                             .background(colores.fondo)
-                            .border(0.5.dp, colores.separador, RoundedCornerShape(14.dp))
+                            .border(0.5.dp, colores.separador, RoundedCornerShape(EstilosExplorar.Geometria.radioTarjeta))
                     ) {
                         ubicacionesTarjeta.forEachIndexed { idx, ub ->
                             FilaTarjetaUbicacion(
@@ -243,7 +233,6 @@ fun ExplorarScreen(
                 }
             }
 
-            // Sección Etiquetas con flecha ">" a la derecha
             item {
                 Row(
                     modifier = Modifier
@@ -262,7 +251,6 @@ fun ExplorarScreen(
                 }
             }
 
-            // Cuadrícula de 3 columnas (o lista) de elementos de la ubicación activa
             if (estado.elementos.isNotEmpty()) {
                 item {
                     when (estado.modoVista) {
@@ -271,16 +259,16 @@ fun ExplorarScreen(
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 16.dp),
+                                    .padding(horizontal = margen),
                                 verticalArrangement = Arrangement.spacedBy(16.dp)
                             ) {
                                 filas.forEach { fila ->
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                        horizontalArrangement = Arrangement.spacedBy(EstilosExplorar.Geometria.separacionCuadricula)
                                     ) {
                                         fila.forEach { item ->
-                                            CeldaTresColumnas(
+                                            CeldaTresColumnasExplorar(
                                                 item = item,
                                                 colores = colores,
                                                 modifier = Modifier.weight(1f),
@@ -299,23 +287,39 @@ fun ExplorarScreen(
                         ModoVistaExplorar.LISTA -> {
                             Column(modifier = Modifier.fillMaxWidth()) {
                                 estado.elementos.forEach { item ->
+                                    val ext = item.nombre.substringAfterLast('.', "")
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .height(56.dp)
-                                            .clickable { onAbrirElemento(item) }
-                                            .padding(horizontal = 16.dp),
+                                            .height(EstilosExplorar.Geometria.altoFilaLista)
+                                            .combinedClickable(
+                                                onClick = { onAbrirElemento(item) },
+                                                onLongClick = { onMantenerElemento(item) }
+                                            )
+                                            .padding(horizontal = margen),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        MiniaturaExplorar(item, 38, colores)
+                                        MiniaturaRealORespaldo(
+                                            ruta = item.ruta,
+                                            nombre = item.nombre,
+                                            extension = ext,
+                                            esCarpeta = item.esCarpeta,
+                                            esVideo = ext.equals("mp4", true) || ext.equals("mkv", true),
+                                            esComprimido = ext.equals("zip", true) || ext.equals("7z", true) || ext.equals("rar", true),
+                                            bloqueadaConClave = false,
+                                            emojiCarpeta = item.emoji,
+                                            colorTinte = colores.acento,
+                                            tamano = EstilosExplorar.Geometria.tamanoMiniaturaLista,
+                                            colores = colores
+                                        )
                                         Spacer(modifier = Modifier.width(12.dp))
                                         Column(modifier = Modifier.weight(1f)) {
-                                            TextoExplorar(item.nombre, colores.textoPrincipal, EstilosExplorar.Tipografia.filaTitulo)
-                                            TextoExplorar(item.detalle, colores.textoSecundario, EstilosExplorar.Tipografia.filaDetalle)
+                                            TextoExplorar(item.nombre, colores.textoPrincipal, EstilosExplorar.Tipografia.filaTitulo, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                            TextoExplorar(item.detalle, colores.textoSecundario, EstilosExplorar.Tipografia.filaDetalle, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         }
                                         TextoExplorar("›", colores.textoSecundario, EstilosExplorar.Tipografia.filaTitulo)
                                     }
-                                    DivisorExplorar(colores.separador, inicio = 66.dp)
+                                    DivisorExplorar(colores.separador, inicio = 72.dp)
                                 }
                             }
                         }
@@ -324,12 +328,11 @@ fun ExplorarScreen(
             }
         }
 
-        // Menú ⋯ con Editar barra lateral y vista
         if (estado.menuMasAbierto) {
             Column(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(top = 56.dp, end = 16.dp)
+                    .padding(top = 56.dp, end = margen)
                     .width(232.dp)
                     .clip(RoundedCornerShape(14.dp))
                     .background(colores.superficie)
@@ -342,24 +345,17 @@ fun ExplorarScreen(
                     onAbrirBarraLateral()
                 }
                 DivisorExplorar(colores.separador)
-                FilaMenu(
-                    text = if (estado.modoVista == ModoVistaExplorar.ICONOS) "✓ Iconos" else "Iconos",
-                    colores = colores
-                ) {
+                FilaMenu(if (estado.modoVista == ModoVistaExplorar.ICONOS) "✓ Iconos" else "Iconos", colores) {
                     onCambiarModoVista(ModoVistaExplorar.ICONOS)
                     onAbrirMenuMas(false)
                 }
-                FilaMenu(
-                    text = if (estado.modoVista == ModoVistaExplorar.LISTA) "✓ Lista" else "Lista",
-                    colores = colores
-                ) {
+                FilaMenu(if (estado.modoVista == ModoVistaExplorar.LISTA) "✓ Lista" else "Lista", colores) {
                     onCambiarModoVista(ModoVistaExplorar.LISTA)
                     onAbrirMenuMas(false)
                 }
             }
         }
 
-        // Barra de pestañas flotante (píldora abajo: Recientes, Compartidos, Explorar)
         BarraPestanasFlotante(
             activa = estado.pestanaActiva,
             colores = colores,
@@ -369,12 +365,7 @@ fun ExplorarScreen(
                 .padding(horizontal = 24.dp, vertical = 14.dp)
         )
 
-        // Cajón lateral de edición/acceso (incluye Instinct debajo de Etiquetas según el mapa)
-        AnimatedVisibility(
-            visible = estado.barraLateralAbierta,
-            enter = fadeIn(),
-            exit = fadeOut()
-        ) {
+        AnimatedVisibility(visible = estado.barraLateralAbierta, enter = fadeIn(), exit = fadeOut()) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -414,7 +405,7 @@ private fun FilaTarjetaUbicacion(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(48.dp)
+            .height(EstilosExplorar.Geometria.altoFilaUbicacion)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -444,26 +435,39 @@ private fun FilaTarjetaUbicacion(
 }
 
 @Composable
-private fun CeldaTresColumnas(
+private fun CeldaTresColumnasExplorar(
     item: ElementoExplorar,
     colores: ColoresAppleFiles,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
     onLongClick: () -> Unit
 ) {
+    val ext = item.nombre.substringAfterLast('.', "")
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(4.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        MiniaturaExplorar(item = item, tamano = 64, colores = colores)
+        MiniaturaRealORespaldo(
+            ruta = item.ruta,
+            nombre = item.nombre,
+            extension = ext,
+            esCarpeta = item.esCarpeta,
+            esVideo = ext.equals("mp4", true) || ext.equals("mkv", true),
+            esComprimido = ext.equals("zip", true) || ext.equals("7z", true) || ext.equals("rar", true),
+            bloqueadaConClave = false,
+            emojiCarpeta = item.emoji,
+            colorTinte = colores.acento,
+            tamano = EstilosExplorar.Geometria.tamanoMiniaturaCuadricula,
+            colores = colores
+        )
         Spacer(modifier = Modifier.height(6.dp))
         TextoExplorar(
             text = item.nombre,
             color = colores.textoPrincipal,
-            style = EstilosExplorar.Tipografia.filaDetalle.copy(fontWeight = FontWeight.Medium),
+            style = EstilosExplorar.Tipografia.celdaNombre,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center
@@ -479,43 +483,11 @@ private fun CeldaTresColumnas(
         TextoExplorar(
             text = sub,
             color = colores.textoSecundario,
-            style = EstilosExplorar.Tipografia.filaDetalle,
+            style = EstilosExplorar.Tipografia.celdaDetalle,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center
         )
-    }
-}
-
-@Composable
-private fun MiniaturaExplorar(item: ElementoExplorar, tamano: Int, colores: ColoresAppleFiles) {
-    if (item.esCarpeta) {
-        Box(
-            modifier = Modifier
-                .width(tamano.dp)
-                .height((tamano * 0.81f).dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(colores.acento),
-            contentAlignment = Alignment.Center
-        ) {
-            TextoExplorar(item.emoji ?: "📁", Color.White, EstilosExplorar.Tipografia.tituloPantalla)
-        }
-    } else {
-        Box(
-            modifier = Modifier
-                .size(tamano.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(colores.superficie)
-                .border(0.5.dp, colores.separador, RoundedCornerShape(8.dp)),
-            contentAlignment = Alignment.Center
-        ) {
-            val simbolo = when {
-                item.nombre.endsWith(".pdf", true) -> "📄"
-                item.nombre.endsWith(".mp4", true) || item.nombre.endsWith(".mkv", true) -> "🎬"
-                else -> "📎"
-            }
-            TextoExplorar(simbolo, colores.textoPrincipal, EstilosExplorar.Tipografia.tituloPantalla)
-        }
     }
 }
 
@@ -553,16 +525,12 @@ private fun BarraPestanasFlotante(
                     .padding(vertical = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                TextoExplorar(
-                    text = icono,
-                    color = if (esActiva) colores.acento else colores.textoSecundario,
-                    style = EstilosExplorar.Tipografia.filaTitulo
-                )
+                TextoExplorar(icono, if (esActiva) colores.acento else colores.textoSecundario, EstilosExplorar.Tipografia.filaTitulo)
                 Spacer(modifier = Modifier.height(2.dp))
                 TextoExplorar(
                     text = pestana.etiqueta,
                     color = if (esActiva) colores.acento else colores.textoSecundario,
-                    style = EstilosExplorar.Tipografia.filaDetalle.copy(
+                    style = EstilosExplorar.Tipografia.celdaDetalle.copy(
                         fontWeight = if (esActiva) FontWeight.SemiBold else FontWeight.Normal
                     )
                 )
@@ -591,18 +559,11 @@ private fun BarraLateralGestor(
     ) {
         item {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                TextoExplorar("Explorar", colores.textoPrincipal, EstilosExplorar.Tipografia.tituloPantalla, Modifier.weight(1f))
-                TextoExplorar(
-                    text = if (estado.editandoBarraLateral) "Listo" else "Editar",
-                    color = colores.acento,
-                    style = EstilosExplorar.Tipografia.accion,
-                    modifier = Modifier.clickable(onClick = onToggleEditar)
-                )
+                TextoExplorar("Explorar", colores.textoPrincipal, EstilosExplorar.Tipografia.tituloGrande, Modifier.weight(1f))
+                TextoExplorar(if (estado.editandoBarraLateral) "Listo" else "Editar", colores.acento, EstilosExplorar.Tipografia.accion, Modifier.clickable(onClick = onToggleEditar))
                 Spacer(modifier = Modifier.width(12.dp))
                 TextoExplorar("✕", colores.textoSecundario, EstilosExplorar.Tipografia.accion, Modifier.clickable(onClick = onCerrar))
             }
@@ -611,10 +572,7 @@ private fun BarraLateralGestor(
         items(estado.favoritos.size, key = { "f_${estado.favoritos[it].id}" }) { idx ->
             val fav = estado.favoritos[idx]
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { onSeleccionar(fav) }
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                modifier = Modifier.fillMaxWidth().clickable { onSeleccionar(fav) }.padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TextoExplorar(fav.titulo, colores.textoPrincipal, EstilosExplorar.Tipografia.filaTitulo, Modifier.weight(1f))
@@ -626,10 +584,7 @@ private fun BarraLateralGestor(
         item { TextoExplorar("Ubicaciones", colores.textoSecundario, EstilosExplorar.Tipografia.cabeceraSeccion, Modifier.padding(16.dp, 12.dp, 16.dp, 4.dp)) }
         items(estado.ubicaciones, key = { "u_${it.id}" }) { ub ->
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { onSeleccionar(ub) }
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                modifier = Modifier.fillMaxWidth().clickable { onSeleccionar(ub) }.padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TextoExplorar(ub.titulo, colores.textoPrincipal, EstilosExplorar.Tipografia.filaTitulo, Modifier.weight(1f))
@@ -640,24 +595,13 @@ private fun BarraLateralGestor(
         }
         item { TextoExplorar("Etiquetas", colores.textoSecundario, EstilosExplorar.Tipografia.cabeceraSeccion, Modifier.padding(16.dp, 12.dp, 16.dp, 4.dp)) }
         items(estado.etiquetas, key = { "t_${it.id}" }) { tag ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { onSeleccionar(tag) }
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Row(modifier = Modifier.fillMaxWidth().clickable { onSeleccionar(tag) }.padding(horizontal = 16.dp, vertical = 10.dp)) {
                 TextoExplorar(tag.titulo, colores.textoPrincipal, EstilosExplorar.Tipografia.filaTitulo)
             }
         }
         item {
             DivisorExplorar(colores.separador, inicio = 16.dp)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { onSeleccionar(estado.instinct) }
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
-            ) {
+            Row(modifier = Modifier.fillMaxWidth().clickable { onSeleccionar(estado.instinct) }.padding(horizontal = 16.dp, vertical = 12.dp)) {
                 TextoExplorar("⚡  Instinct", colores.acento, EstilosExplorar.Tipografia.filaTitulo)
             }
         }
@@ -666,25 +610,14 @@ private fun BarraLateralGestor(
 
 @Composable
 private fun FilaMenu(text: String, colores: ColoresAppleFiles, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 10.dp)
-    ) {
+    Row(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp)) {
         TextoExplorar(text, colores.textoPrincipal, EstilosExplorar.Tipografia.filaTitulo)
     }
 }
 
 @Composable
 private fun DivisorExplorar(color: Color, inicio: Dp = 0.dp) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = inicio)
-            .height(0.5.dp)
-            .background(color)
-    )
+    Box(modifier = Modifier.fillMaxWidth().padding(start = inicio).height(0.5.dp).background(color))
 }
 
 @Composable

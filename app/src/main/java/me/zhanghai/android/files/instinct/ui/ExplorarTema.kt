@@ -7,6 +7,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -25,21 +26,40 @@ data class ColoresAppleFiles(
 
 @Immutable
 data class TipografiaAppleFiles(
+    val tituloGrande: TextStyle,
     val tituloPantalla: TextStyle,
     val cabeceraSeccion: TextStyle,
     val filaTitulo: TextStyle,
     val filaDetalle: TextStyle,
+    val celdaNombre: TextStyle,
+    val celdaDetalle: TextStyle,
     val accion: TextStyle
 )
 
 @Immutable
 data class GeometriaAppleFiles(
+    val margenLateral: Dp,
+    val separacionCuadricula: Dp,
+    val altoFilaUbicacion: Dp,
+    val altoFilaLista: Dp,
+    val tamanoMiniaturaLista: Dp,
+    val tamanoMiniaturaCuadricula: Dp,
+    val altoBuscador: Dp,
     val radioTarjeta: Dp,
     val radioCampo: Dp,
-    val radioHoja: Dp,
-    val altoFilaLista: Dp,
-    val espacioHorizontal: Dp
+    val radioHoja: Dp
 )
+
+object MetricasAppleFiles {
+    val margenLateral: Dp = 16.dp
+    val separacionCuadricula: Dp = 12.dp
+    val altoFilaUbicacion: Dp = 48.dp
+    val altoFilaLista: Dp = 56.dp
+    val tamanoMiniaturaLista: Dp = 44.dp
+    val tamanoMiniaturaCuadricula: Dp = 68.dp
+    val altoBuscador: Dp = 38.dp
+    val tamanoIconoMiniatura: TextUnit = 24.sp
+}
 
 object EstilosExplorar {
     val Claro = ColoresAppleFiles(
@@ -67,11 +87,19 @@ object EstilosExplorar {
     )
 
     val Tipografia = TipografiaAppleFiles(
+        tituloGrande = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Bold,
+            fontSize = 34.sp,
+            lineHeight = 40.sp,
+            letterSpacing = (-0.4).sp
+        ),
         tituloPantalla = TextStyle(
             fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.SemiBold,
-            fontSize = 20.sp,
-            lineHeight = 24.sp
+            fontSize = 17.sp,
+            lineHeight = 22.sp,
+            letterSpacing = (-0.2).sp
         ),
         cabeceraSeccion = TextStyle(
             fontFamily = FontFamily.SansSerif,
@@ -89,7 +117,19 @@ object EstilosExplorar {
             fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Normal,
             fontSize = 12.sp,
-            lineHeight = 16.sp
+            lineHeight = 15.sp
+        ),
+        celdaNombre = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Medium,
+            fontSize = 12.sp,
+            lineHeight = 15.sp
+        ),
+        celdaDetalle = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Normal,
+            fontSize = 11.sp,
+            lineHeight = 14.sp
         ),
         accion = TextStyle(
             fontFamily = FontFamily.SansSerif,
@@ -100,14 +140,19 @@ object EstilosExplorar {
     )
 
     val Geometria = GeometriaAppleFiles(
-        radioTarjeta = 12.dp,
-        radioCampo = 10.dp,
-        radioHoja = 16.dp,
-        altoFilaLista = 56.dp,
-        espacioHorizontal = 16.dp
+        margenLateral = MetricasAppleFiles.margenLateral,
+        separacionCuadricula = MetricasAppleFiles.separacionCuadricula,
+        altoFilaUbicacion = MetricasAppleFiles.altoFilaUbicacion,
+        altoFilaLista = MetricasAppleFiles.altoFilaLista,
+        tamanoMiniaturaLista = MetricasAppleFiles.tamanoMiniaturaLista,
+        tamanoMiniaturaCuadricula = MetricasAppleFiles.tamanoMiniaturaCuadricula,
+        altoBuscador = MetricasAppleFiles.altoBuscador,
+        radioTarjeta = 14.dp,
+        radioCampo = 12.dp,
+        radioHoja = 16.dp
     )
 
     val FormaFila = RoundedCornerShape(10.dp)
-    val FormaCampo = RoundedCornerShape(10.dp)
+    val FormaCampo = RoundedCornerShape(12.dp)
     val FormaHoja = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
 }

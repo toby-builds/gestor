@@ -75,6 +75,7 @@ fun CarpetaAbiertaScreen(
     modifier: Modifier = Modifier,
     colores: ColoresAppleFiles = if (isSystemInDarkTheme()) EstilosExplorar.Oscuro else EstilosExplorar.Claro
 ) {
+    val margen = EstilosExplorar.Geometria.margenLateral
     val elementosOrdenados = remember(
         estado.elementos,
         estado.criterioOrden,
@@ -102,12 +103,11 @@ fun CarpetaAbiertaScreen(
             .background(colores.fondo)
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            // Cabecera: normal ("< Explorar", título, "...", "Mover" si hay selección) o selección ("Seleccionar todo", "N elementos", vista, "Listo")
             if (estado.modoSeleccion) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                        .padding(horizontal = margen, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TextoCarpeta(
@@ -119,7 +119,7 @@ fun CarpetaAbiertaScreen(
                     TextoCarpeta(
                         text = "${estado.seleccionadosIds.size} elementos",
                         color = colores.textoPrincipal,
-                        style = EstilosExplorar.Tipografia.filaTitulo.copy(fontWeight = FontWeight.SemiBold),
+                        style = EstilosExplorar.Tipografia.tituloPantalla,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.weight(1f)
                     )
@@ -151,7 +151,7 @@ fun CarpetaAbiertaScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                        .padding(horizontal = margen, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Row(
@@ -163,7 +163,7 @@ fun CarpetaAbiertaScreen(
                     TextoCarpeta(
                         text = estado.tituloCarpeta,
                         color = colores.textoPrincipal,
-                        style = EstilosExplorar.Tipografia.filaTitulo.copy(fontWeight = FontWeight.SemiBold),
+                        style = EstilosExplorar.Tipografia.tituloPantalla,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center,
@@ -197,13 +197,12 @@ fun CarpetaAbiertaScreen(
                 }
             }
 
-            // Buscador siempre visible debajo de la barra
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp)
-                    .height(38.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .padding(horizontal = margen, vertical = 4.dp)
+                    .height(EstilosExplorar.Geometria.altoBuscador)
+                    .clip(EstilosExplorar.FormaCampo)
                     .background(colores.superficie)
                     .padding(horizontal = 12.dp),
                 contentAlignment = Alignment.CenterStart
@@ -235,12 +234,11 @@ fun CarpetaAbiertaScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Contenido: cuadrícula de 3 columnas o lista
             LazyColumn(
                 modifier = Modifier.weight(1f),
                 contentPadding = PaddingValues(
-                    start = 16.dp,
-                    end = 16.dp,
+                    start = margen,
+                    end = margen,
                     top = 4.dp,
                     bottom = if (estado.modoSeleccion) 84.dp else 24.dp
                 ),
@@ -252,7 +250,7 @@ fun CarpetaAbiertaScreen(
                         val fila = filas[rowIdx]
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            horizontalArrangement = Arrangement.spacedBy(EstilosExplorar.Geometria.separacionCuadricula)
                         ) {
                             fila.forEach { item ->
                                 CeldaCarpetaTresColumnas(
@@ -274,31 +272,48 @@ fun CarpetaAbiertaScreen(
                 } else {
                     items(elementosOrdenados, key = { it.id }) { item ->
                         val sel = item.id in estado.seleccionadosIds
+                        val tinte = item.etiquetaColorHex?.let {
+                            runCatching { Color(android.graphics.Color.parseColor(it)) }.getOrNull()
+                        } ?: colores.acento
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .height(EstilosExplorar.Geometria.altoFilaLista)
                                 .combinedClickable(
                                     onClick = {
                                         if (estado.modoSeleccion) onToggleSeleccionElemento(item.id)
                                         else onAbrirElemento(item)
                                     },
                                     onLongClick = { onMantenerElemento(item) }
-                                )
-                                .padding(vertical = 4.dp),
+                                ),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            MiniaturaCarpetaCaptura(item, 48, colores)
+                            MiniaturaRealORespaldo(
+                                ruta = item.ruta,
+                                nombre = item.nombre,
+                                extension = item.extension,
+                                esCarpeta = item.esCarpeta,
+                                esVideo = item.esVideo,
+                                esComprimido = item.esComprimido,
+                                bloqueadaConClave = item.bloqueadaConClave,
+                                emojiCarpeta = item.emojiCarpeta,
+                                colorTinte = tinte,
+                                tamano = EstilosExplorar.Geometria.tamanoMiniaturaLista,
+                                colores = colores
+                            )
                             Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
-                                TextoCarpeta(item.nombre, colores.textoPrincipal, EstilosExplorar.Tipografia.filaTitulo)
+                                TextoCarpeta(item.nombre, colores.textoPrincipal, EstilosExplorar.Tipografia.filaTitulo, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 TextoCarpeta(
                                     text = listOfNotNull(item.fechaCorta.ifBlank { null }, item.pesoCorto.ifBlank { null }).joinToString(" · ").ifBlank { item.detalle },
                                     color = colores.textoSecundario,
-                                    style = EstilosExplorar.Tipografia.filaDetalle
+                                    style = EstilosExplorar.Tipografia.filaDetalle,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
                                 )
                             }
                             if (estado.modoSeleccion && sel) {
-                                CheckAzul()
+                                CheckAzulCaptura(colores.acento)
                             }
                         }
                         DivisorCarpetaCaptura(colores.separador)
@@ -307,14 +322,13 @@ fun CarpetaAbiertaScreen(
             }
         }
 
-        // Menú ⋯ con iconos a la derecha, separadores y checks en orden exacto de la captura
         if (estado.menuMasAbierto) {
             MenuTresPuntosCaptura(
                 estado = estado,
                 colores = colores,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(top = 56.dp, end = 16.dp),
+                    .padding(top = 56.dp, end = margen),
                 onSeleccionar = { onAbrirMenuMas(false); onEntrarSeleccion() },
                 onNuevaCarpeta = { onAbrirMenuMas(false); onNuevaCarpeta() },
                 onEscanear = { onAbrirMenuMas(false); onEscanearDocumentos() },
@@ -326,13 +340,12 @@ fun CarpetaAbiertaScreen(
             )
         }
 
-        // Barra inferior de selección múltiple: 5 iconos sin texto
         if (estado.modoSeleccion) {
             Row(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .padding(horizontal = margen, vertical = 12.dp)
                     .shadow(8.dp, RoundedCornerShape(24.dp))
                     .clip(RoundedCornerShape(24.dp))
                     .background(colores.fondo)
@@ -349,7 +362,6 @@ fun CarpetaAbiertaScreen(
             }
         }
 
-        // Hoja de mantener pulsado con las acciones del mapa en orden
         val elementoHoja = estado.elementoHoja
         if (elementoHoja != null) {
             HojaAccionesCaptura(
@@ -362,9 +374,7 @@ fun CarpetaAbiertaScreen(
 
         if (estado.confirmarEliminar.isNotEmpty()) {
             Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.45f)),
+                modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -460,25 +470,11 @@ private fun FilaMenuDerecha(
     onClick: () -> Unit
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(44.dp)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp),
+        modifier = Modifier.fillMaxWidth().height(44.dp).clickable(onClick = onClick).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        TextoCarpeta(
-            text = checkIzquierda ?: "",
-            color = colores.textoPrincipal,
-            style = EstilosExplorar.Tipografia.accion,
-            modifier = Modifier.width(20.dp)
-        )
-        TextoCarpeta(
-            text = titulo,
-            color = colores.textoPrincipal,
-            style = EstilosExplorar.Tipografia.filaTitulo,
-            modifier = Modifier.weight(1f)
-        )
+        TextoCarpeta(checkIzquierda ?: "", colores.textoPrincipal, EstilosExplorar.Tipografia.accion, Modifier.width(20.dp))
+        TextoCarpeta(titulo, colores.textoPrincipal, EstilosExplorar.Tipografia.filaTitulo, Modifier.weight(1f))
         if (iconoDerecha != null) {
             TextoCarpeta(iconoDerecha, colores.textoPrincipal, EstilosExplorar.Tipografia.filaTitulo)
         }
@@ -495,6 +491,10 @@ private fun CeldaCarpetaTresColumnas(
     onClick: () -> Unit,
     onLongClick: () -> Unit
 ) {
+    val tinte = item.etiquetaColorHex?.let {
+        runCatching { Color(android.graphics.Color.parseColor(it)) }.getOrNull()
+    } ?: colores.acento
+
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(10.dp))
@@ -503,10 +503,22 @@ private fun CeldaCarpetaTresColumnas(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box {
-            MiniaturaCarpetaCaptura(item, 68, colores)
+            MiniaturaRealORespaldo(
+                ruta = item.ruta,
+                nombre = item.nombre,
+                extension = item.extension,
+                esCarpeta = item.esCarpeta,
+                esVideo = item.esVideo,
+                esComprimido = item.esComprimido,
+                bloqueadaConClave = item.bloqueadaConClave,
+                emojiCarpeta = item.emojiCarpeta,
+                colorTinte = tinte,
+                tamano = EstilosExplorar.Geometria.tamanoMiniaturaCuadricula,
+                colores = colores
+            )
             if (modoSeleccion && seleccionado) {
                 Box(modifier = Modifier.align(Alignment.BottomEnd).padding(2.dp)) {
-                    CheckAzul()
+                    CheckAzulCaptura(colores.acento)
                 }
             }
         }
@@ -514,7 +526,7 @@ private fun CeldaCarpetaTresColumnas(
         TextoCarpeta(
             text = item.nombre,
             color = colores.textoPrincipal,
-            style = EstilosExplorar.Tipografia.filaDetalle.copy(fontWeight = FontWeight.Medium),
+            style = EstilosExplorar.Tipografia.celdaNombre,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center
@@ -528,7 +540,7 @@ private fun CeldaCarpetaTresColumnas(
         TextoCarpeta(
             text = sub,
             color = colores.textoSecundario,
-            style = EstilosExplorar.Tipografia.filaDetalle,
+            style = EstilosExplorar.Tipografia.celdaDetalle,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center
@@ -537,45 +549,9 @@ private fun CeldaCarpetaTresColumnas(
 }
 
 @Composable
-private fun MiniaturaCarpetaCaptura(item: ElementoCarpetaUi, tamano: Int, colores: ColoresAppleFiles) {
-    if (item.esCarpeta) {
-        Box(
-            modifier = Modifier
-                .width(tamano.dp)
-                .height((tamano * 0.81f).dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(colores.acento),
-            contentAlignment = Alignment.Center
-        ) {
-            TextoCarpeta(if (item.bloqueadaConClave) "🔒" else (item.emojiCarpeta ?: "📁"), Color.White, EstilosExplorar.Tipografia.tituloPantalla)
-        }
-    } else {
-        Box(
-            modifier = Modifier
-                .size(tamano.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(colores.superficie)
-                .border(0.5.dp, colores.separador, RoundedCornerShape(8.dp)),
-            contentAlignment = Alignment.Center
-        ) {
-            val simbolo = when {
-                item.esVideo -> "🎬"
-                item.esComprimido -> "🗜"
-                item.extension.equals("pdf", true) -> "📄"
-                else -> "📎"
-            }
-            TextoCarpeta(simbolo, colores.textoPrincipal, EstilosExplorar.Tipografia.tituloPantalla)
-        }
-    }
-}
-
-@Composable
-private fun CheckAzul() {
+private fun CheckAzulCaptura(color: Color) {
     Box(
-        modifier = Modifier
-            .size(20.dp)
-            .clip(CircleShape)
-            .background(EstilosExplorar.Claro.acento),
+        modifier = Modifier.size(20.dp).clip(CircleShape).background(color),
         contentAlignment = Alignment.Center
     ) {
         TextoCarpeta("✓", Color.White, EstilosExplorar.Tipografia.filaDetalle)
@@ -585,11 +561,7 @@ private fun CheckAzul() {
 @Composable
 private fun IconoAccionSeleccion(simbolo: String, desc: String, color: Color, onClick: () -> Unit) {
     Box(
-        modifier = Modifier
-            .size(40.dp)
-            .clip(CircleShape)
-            .semantics { contentDescription = desc }
-            .clickable(onClick = onClick),
+        modifier = Modifier.size(40.dp).clip(CircleShape).semantics { contentDescription = desc }.clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         TextoCarpeta(simbolo, color, EstilosExplorar.Tipografia.tituloPantalla)
@@ -605,10 +577,7 @@ private fun HojaAccionesCaptura(
 ) {
     val acciones = remember(elemento) { PuenteMaterialFilesCarpeta.accionesParaElemento(elemento) }
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.4f))
-            .clickable(onClick = onCerrar),
+        modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.4f)).clickable(onClick = onCerrar),
         contentAlignment = Alignment.BottomCenter
     ) {
         Column(
@@ -631,10 +600,7 @@ private fun HojaAccionesCaptura(
                 items(acciones, key = { it.name }) { accion ->
                     val color = if (accion.destructiva) colores.peligro else colores.textoPrincipal
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onSeleccionar(accion) }
-                            .padding(horizontal = 20.dp, vertical = 13.dp)
+                        modifier = Modifier.fillMaxWidth().clickable { onSeleccionar(accion) }.padding(horizontal = 20.dp, vertical = 13.dp)
                     ) {
                         TextoCarpeta(accion.etiqueta, color, EstilosExplorar.Tipografia.filaTitulo)
                     }
