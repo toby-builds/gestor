@@ -14,6 +14,8 @@ echo "pwd=$(pwd)"
 echo "raiz=$raiz"
 ls -l "$raiz" | head -25
 
+adb kill-server || true
+adb start-server || true
 adb wait-for-device || true
 adb root || true
 adb shell settings put global window_animation_scale 0 || true

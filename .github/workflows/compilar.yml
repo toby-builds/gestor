@@ -120,6 +120,14 @@ jobs:
           path: build.log
           retention-days: 7
 
+      - name: Contar tareas que salieron de la cache
+        if: success()
+        run: |
+          total=$(grep -c "FROM-CACHE" build.log || true)
+          echo "Tareas FROM-CACHE: $total"
+          grep "FROM-CACHE" build.log | head -10 || true
+          echo "tareas_from_cache=$total" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Validar el APK
         if: success()
         run: |
@@ -199,6 +207,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           cores: 2
+          emulator-boot-timeout: 300
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash ci/probar.sh
