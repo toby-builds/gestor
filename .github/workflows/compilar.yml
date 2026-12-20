@@ -177,31 +177,32 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
-            adb wait-for-device
-            adb root || true
-            adb shell settings put global window_animation_scale 0 || true
-            { echo "== contenido del artefacto"; ls -lR . | head -50; } | tee install.txt
-            apk=$(find . -name '*.apk' -not -path './.git/*' | head -1)
-            echo "APK: $apk"
-            { adb install -r "$apk" || adb install -r -t "$apk" || adb install --user 0 -r "$apk"; } 2>&1 | tee -a install.txt || true
-            echo "== paquetes toby:"; adb shell pm list packages | grep -i toby | tee paquetes.txt || true
-            adb shell appops set com.toby.gestor MANAGE_EXTERNAL_STORAGE allow || true
-            adb shell pm grant com.toby.gestor android.permission.READ_MEDIA_IMAGES || true
-            adb shell mkdir -p "/sdcard/toby de prueba" || true
-            adb shell am start -n com.toby.gestor/me.zhanghai.android.files.instinct.ui.ExplorarActivity || true
+            raiz="${GITHUB_WORKSPACE:-$PWD}"
+            log="$raiz/install.txt"
+            { echo "== pwd: $(pwd)"; echo "== raiz: $raiz"; ls -l "$raiz" | head -20; } > "$log" 2>&1
+            adb wait-for-device >> "$log" 2>&1 || true
+            adb root >> "$log" 2>&1 || true
+            adb shell settings put global window_animation_scale 0 >/dev/null 2>&1 || true
+            apk=$(find "$raiz" -name '*.apk' -not -path '*/.git/*' | head -1)
+            echo "APK encontrado: $apk" >> "$log"
+            adb install -r "$apk" >> "$log" 2>&1 || adb install -r -t "$apk" >> "$log" 2>&1 || true
+            adb shell pm list packages | grep -i toby >> "$log" 2>&1 || true
+            adb shell appops set com.toby.gestor MANAGE_EXTERNAL_STORAGE allow >/dev/null 2>&1 || true
+            adb shell pm grant com.toby.gestor android.permission.READ_MEDIA_IMAGES >/dev/null 2>&1 || true
+            adb shell mkdir -p "/sdcard/toby de prueba" >/dev/null 2>&1 || true
+            adb shell am start -n com.toby.gestor/me.zhanghai.android.files.instinct.ui.ExplorarActivity >> "$log" 2>&1 || true
             sleep 12
-            adb exec-out screencap -p > pantalla-explorar.png || true
-            adb shell am start -n com.toby.gestor/me.zhanghai.android.files.filelist.FileListActivity || true
+            adb exec-out screencap -p > "$raiz/pantalla-explorar.png" || true
+            adb shell am start -n com.toby.gestor/me.zhanghai.android.files.filelist.FileListActivity >> "$log" 2>&1 || true
             sleep 8
-            adb exec-out screencap -p > pantalla-clasica.png || true
-            adb logcat -d -v threadtime > logcat.txt || true
-            echo "== paquete instalado:"; adb shell pm list packages | grep toby || true
-            echo "== pantallas:"; ls -l pantalla-*.png || true
-            echo "== comprobando fallos en tiempo de ejecucion"
-            if grep -E "FATAL EXCEPTION|ANR in com.toby.gestor" logcat.txt; then
-              echo "FALLO EN TIEMPO DE EJECUCION"; exit 1
+            adb exec-out screencap -p > "$raiz/pantalla-clasica.png" || true
+            adb logcat -d -v threadtime > "$raiz/logcat.txt" || true
+            ls -l "$raiz"/pantalla-*.png >> "$log" 2>&1 || true
+            echo "== comprobando fallos en tiempo de ejecucion" >> "$log"
+            if grep -E "FATAL EXCEPTION|ANR in com.toby.gestor" "$raiz/logcat.txt"; then
+              echo "FALLO EN TIEMPO DE EJECUCION" >> "$log"; exit 1
             fi
-            echo "sin FATAL ni ANR"
+            echo "sin FATAL ni ANR" >> "$log"
 
       - name: Publicar la captura y el logcat en la rama capturas
         if: always()
