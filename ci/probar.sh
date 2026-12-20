@@ -11,6 +11,7 @@ exec >> "$log" 2>&1
 set -ex
 
 enviar() {
+  set +x
   estado="$1"
   if [ -z "${COLA_DEVICE_KEY:-}" ]; then return 0; fi
   python3 -c '
@@ -26,7 +27,7 @@ print(json.dumps({"id": "prueba-" + os.environ.get("GITHUB_RUN_ID", "0"),
                   "estado": estado, "archivos": 0, "bytes": 0,
                   "detalle": {"lineas": lineas}}))
 ' "$estado" "$log" > "$dest/recibo.json" || true
-  curl -s -X POST -H "x-clave: $COLA_DEVICE_KEY" -H 'content-type: application/json' \
+  curl -s -o /dev/null -X POST -H "x-clave: $COLA_DEVICE_KEY" -H 'content-type: application/json' \
     --data @"$dest/recibo.json" https://archivos-cola.cesarronier.workers.dev/recibo || true
 }
 
