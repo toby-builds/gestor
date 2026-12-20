@@ -2,7 +2,11 @@
 # Prueba de la app en el emulador: instala, abre, captura y busca FATAL o ANR.
 raiz="${GITHUB_WORKSPACE:-$(pwd)}"
 cd "$raiz" || true
-log="$raiz/install.txt"
+# Todo lo que produce la prueba va a una carpeta absoluta, para que el paso que
+# publica no dependa de en que directorio corre este script.
+dest="${RUNNER_TEMP:-/tmp}/prueba"
+mkdir -p "$dest"
+log="$dest/install.txt"
 : > "$log"
 exec >> "$log" 2>&1
 set -ex
@@ -37,15 +41,15 @@ adb shell mkdir -p "/sdcard/toby de prueba" || true
 
 adb shell am start -n com.toby.gestor/me.zhanghai.android.files.instinct.ui.ExplorarActivity || true
 sleep 12
-adb exec-out screencap -p > "$raiz/pantalla-explorar.png" || true
+adb exec-out screencap -p > "$dest/pantalla-explorar.png" || true
 adb shell am start -n com.toby.gestor/me.zhanghai.android.files.filelist.FileListActivity || true
 sleep 8
-adb exec-out screencap -p > "$raiz/pantalla-clasica.png" || true
-adb logcat -d -v threadtime > "$raiz/logcat.txt" || true
-ls -l "$raiz"/pantalla-*.png || true
+adb exec-out screencap -p > "$dest/pantalla-clasica.png" || true
+adb logcat -d -v threadtime > "$dest/logcat.txt" || true
+ls -l "$dest"/pantalla-*.png || true
 
 echo "== comprobando fallos en tiempo de ejecucion"
-if grep -E "FATAL EXCEPTION|ANR in com.toby.gestor" "$raiz/logcat.txt"; then
+if grep -E "FATAL EXCEPTION|ANR in com.toby.gestor" "$dest/logcat.txt"; then
   echo "FALLO EN TIEMPO DE EJECUCION"
   exit 1
 fi

@@ -211,9 +211,17 @@ jobs:
           git config user.name "probador"
           git config user.email "probador@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          origen="${RUNNER_TEMP:-/tmp}/prueba"
+          echo "origen de la prueba: $origen"
+          ls -l "$origen" || true
           git checkout --orphan capturas-tmp || true
           git rm -rf --cached . >/dev/null || true
-          ls -l pantalla-explorar.png pantalla-clasica.png 2>/dev/null || true
+          cp -f "$origen"/pantalla-explorar.png . 2>/dev/null || true
+          cp -f "$origen"/pantalla-clasica.png . 2>/dev/null || true
+          cp -f "$origen"/logcat.txt . 2>/dev/null || true
+          cp -f "$origen"/install.txt . 2>/dev/null || true
+          cp -f "$origen"/paquetes.txt . 2>/dev/null || true
+          ls -l pantalla-*.png install.txt 2>/dev/null || true
           git add -f pantalla-explorar.png pantalla-clasica.png logcat.txt install.txt paquetes.txt 2>/dev/null || true
           git commit -m "captura de la prueba $(date -u +%Y-%m-%dT%H:%M)" || true
           git push -f origin HEAD:capturas || true
