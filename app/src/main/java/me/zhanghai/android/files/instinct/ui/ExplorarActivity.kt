@@ -36,6 +36,7 @@ import java.util.Date
 import java.util.Locale
 import me.zhanghai.android.files.instinct.CarpetaEstiloLocal
 import me.zhanghai.android.files.instinct.Papelera
+import me.zhanghai.android.files.instinct.PapeleraDatos
 
 /**
  * La replica: Explorar, Carpeta abierta y Buscar, con la barra de pestanas abajo como en el
@@ -50,6 +51,8 @@ class ExplorarActivity : ComponentActivity() {
             var pestana by remember { mutableStateOf(PestanaRaiz.EXPLORAR) }
             var enCarpeta by remember { mutableStateOf(false) }
             var enBuscar by remember { mutableStateOf(false) }
+            var enPapelera by remember { mutableStateOf(false) }
+            var papelera by remember { mutableStateOf(listOf<PapeleraDatos.Elemento>()) }
             var estadoExplorar by remember { mutableStateOf(estadoInicial()) }
             var estadoCarpeta by remember { mutableStateOf(estadoCarpeta("/storage/emulated/0")) }
             var estadoBuscar by remember { mutableStateOf(estadoBuscar("", "/storage/emulated/0", "En mi telefono")) }
@@ -58,6 +61,22 @@ class ExplorarActivity : ComponentActivity() {
                 Column(modifier = Modifier.fillMaxSize()) {
                     Box(modifier = Modifier.weight(1f)) {
                         when {
+                            enPapelera -> PapeleraScreen(
+                                elementos = papelera,
+                                onVolver = { enPapelera = false },
+                                onRecuperar = { elemento ->
+                                    PapeleraDatos.recuperar(elemento.ruta)
+                                    papelera = PapeleraDatos.listar()
+                                },
+                                onRecuperarTodo = {
+                                    for (elemento in papelera) PapeleraDatos.recuperar(elemento.ruta)
+                                    papelera = PapeleraDatos.listar()
+                                },
+                                onVaciar = {
+                                    PapeleraDatos.vaciarTodo()
+                                    papelera = PapeleraDatos.listar()
+                                }
+                            )
                             enBuscar -> BuscarScreen(
                                 estado = estadoBuscar,
                                 onCambiarConsulta = { texto ->
@@ -126,6 +145,13 @@ class ExplorarActivity : ComponentActivity() {
                                 onCambiarBusqueda = { texto ->
                                     estadoCarpeta = estadoCarpeta.copy(consultaBusqueda = texto)
                                 },
+                                onVozBusqueda = { },
+                                onSeleccionarTodo = {
+                                    estadoCarpeta = estadoCarpeta.copy(
+                                        modoSeleccion = true,
+                                        seleccionadosIds = estadoCarpeta.elementos.map { it.id }.toSet()
+                                    )
+                                },
                                 onAbrirMenuMas = { abierto ->
                                     estadoCarpeta = estadoCarpeta.copy(menuMasAbierto = abierto)
                                 },
@@ -180,8 +206,9 @@ class ExplorarActivity : ComponentActivity() {
                                     }
                                 },
                                 onAccionLoteCompartir = {},
+                                onAccionLoteNuevaCarpeta = {},
                                 onAccionLoteMover = {},
-                                onAccionLoteKoofr = {},
+                                onAccionLoteMas = {},
                                 onSolicitarEliminarLote = { lote ->
                                     estadoCarpeta = estadoCarpeta.copy(confirmarEliminar = lote)
                                 },
@@ -198,6 +225,14 @@ class ExplorarActivity : ComponentActivity() {
                             )
                             else -> ExplorarScreen(
                                 estado = estadoExplorar,
+                                onVolver = { },
+                                onAbrirSelectorCarpeta = { estadoExplorar = estadoExplorar.copy(barraLateralAbierta = true) },
+                                onTogglePlegarUbicaciones = {
+                                    estadoExplorar = estadoExplorar.copy(ubicacionesPlegadas = !estadoExplorar.ubicacionesPlegadas)
+                                },
+                                onAbrirEtiquetas = { },
+                                onVozBusqueda = { },
+                                onSeleccionarPestana = { pestana = it; estadoExplorar = estadoExplorar.copy(pestanaActiva = it) },
                                 onAbrirBarraLateral = { estadoExplorar = estadoExplorar.copy(barraLateralAbierta = true) },
                                 onCerrarBarraLateral = {
                                     estadoExplorar = estadoExplorar.copy(
@@ -210,7 +245,11 @@ class ExplorarActivity : ComponentActivity() {
                                 },
                                 onSeleccionarElementoBarra = { el ->
                                     val ruta = el.ruta
-                                    estadoExplorar = if (ruta != null) {
+                                    if (el.esEliminados) {
+                                        papelera = PapeleraDatos.listar()
+                                        enPapelera = true
+                                        estadoExplorar = estadoExplorar.copy(barraLateralAbierta = false)
+                                    } else estadoExplorar = if (ruta != null) {
                                         estadoExplorar.copy(
                                             tituloPantalla = el.titulo,
                                             ubicacionActivaId = el.id,
@@ -250,12 +289,14 @@ class ExplorarActivity : ComponentActivity() {
                             )
                         }
                     }
-                    if (!enBuscar) {
+                    // Explorar ya dibuja su propia barra flotante; esta es para cuando se entra a una carpeta.
+                    if (enCarpeta && !enBuscar && !enPapelera) {
                         BarraPestanasApple(
                             actual = pestana,
                             colores = colores,
                             onElegir = { elegida ->
                                 pestana = elegida
+                                estadoExplorar = estadoExplorar.copy(pestanaActiva = elegida)
                                 enCarpeta = false
                                 if (elegida == PestanaRaiz.RECIENTES) {
                                     estadoExplorar = estadoExplorar.copy(
