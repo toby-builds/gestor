@@ -12,33 +12,34 @@ pwd=/home/runner/work/gestor/gestor
 raiz=/home/runner/work/gestor/gestor
 dest=/home/runner/work/_temp/prueba
 total 144
--rw-r--r-- 1 runner runner  3544 Dec 20 02:04 ESTADO.md
--rw-r--r-- 1 runner runner 35149 Dec 20 02:04 LICENSE
--rw-r--r-- 1 runner runner  4967 Dec 20 02:04 PRIVACY.md
--rw-r--r-- 1 runner runner  8248 Dec 20 02:04 README.md
--rw-r--r-- 1 runner runner  8470 Dec 20 02:04 README_zh-CN.md
--rw-r--r-- 1 runner runner   231 Dec 20 02:04 SECURITY.md
-drwxr-xr-x 2 runner runner  4096 Dec 20 02:04 apk
-drwxr-xr-x 3 runner runner  4096 Dec 20 02:04 app
-drwxr-xr-x 2 runner runner  4096 Dec 20 02:04 art
--rw-r--r-- 1 runner runner   928 Dec 20 02:04 build.gradle
-drwxr-xr-x 2 runner runner  4096 Dec 20 02:04 ci
-drwxr-xr-x 2 runner runner  4096 Dec 20 02:04 docs
-drwxr-xr-x 3 runner runner  4096 Dec 20 02:04 fastlane
-drwxr-xr-x 3 runner runner  4096 Dec 20 02:04 gradle
--rw-r--r-- 1 runner runner  1120 Dec 20 02:04 gradle.properties
--rwxr-xr-x 1 runner runner  5766 Dec 20 02:04 gradlew
--rw-r--r-- 1 runner runner  2763 Dec 20 02:04 gradlew.bat
-drwxr-xr-x 2 runner runner  4096 Dec 20 02:04 mime
--rw-r--r-- 1 runner runner    15 Dec 20 02:04 settings.gradle
--rw-r--r-- 1 runner runner   945 Dec 20 02:04 signing.gradle
--rw-r--r-- 1 runner runner    49 Dec 20 02:04 signing.properties.example
-drwxr-xr-x 2 runner runner  4096 Dec 20 02:04 utils
+-rw-r--r-- 1 runner runner  3544 Dec 20 02:20 ESTADO.md
+-rw-r--r-- 1 runner runner 35149 Dec 20 02:20 LICENSE
+-rw-r--r-- 1 runner runner  4967 Dec 20 02:20 PRIVACY.md
+-rw-r--r-- 1 runner runner  8248 Dec 20 02:20 README.md
+-rw-r--r-- 1 runner runner  8470 Dec 20 02:20 README_zh-CN.md
+-rw-r--r-- 1 runner runner   231 Dec 20 02:20 SECURITY.md
+drwxr-xr-x 2 runner runner  4096 Dec 20 02:20 apk
+drwxr-xr-x 3 runner runner  4096 Dec 20 02:20 app
+drwxr-xr-x 2 runner runner  4096 Dec 20 02:20 art
+-rw-r--r-- 1 runner runner   928 Dec 20 02:20 build.gradle
+drwxr-xr-x 2 runner runner  4096 Dec 20 02:20 ci
+drwxr-xr-x 2 runner runner  4096 Dec 20 02:20 docs
+drwxr-xr-x 3 runner runner  4096 Dec 20 02:20 fastlane
+drwxr-xr-x 3 runner runner  4096 Dec 20 02:20 gradle
+-rw-r--r-- 1 runner runner  1120 Dec 20 02:20 gradle.properties
+-rwxr-xr-x 1 runner runner  5766 Dec 20 02:20 gradlew
+-rw-r--r-- 1 runner runner  2763 Dec 20 02:20 gradlew.bat
+drwxr-xr-x 2 runner runner  4096 Dec 20 02:20 mime
+-rw-r--r-- 1 runner runner    15 Dec 20 02:20 settings.gradle
+-rw-r--r-- 1 runner runner   945 Dec 20 02:20 signing.gradle
+-rw-r--r-- 1 runner runner    49 Dec 20 02:20 signing.properties.example
+drwxr-xr-x 2 runner runner  4096 Dec 20 02:20 utils
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
+restarting adbd as root
 APK encontrado: [/home/runner/work/gestor/gestor/apk/app-release.apk]
--rw-r--r-- 1 runner runner 11706907 Dec 20 02:04 /home/runner/work/gestor/gestor/apk/app-release.apk
-79fd90b053a86d16827f344bee0facd65ca670de18d8d5bb9a468895272ec38f  /home/runner/work/gestor/gestor/apk/app-release.apk
+-rw-r--r-- 1 runner runner 11706635 Dec 20 02:20 /home/runner/work/gestor/gestor/apk/app-release.apk
+c0298a6ff828ae6ee1a2b952844fd6b105863e1c9a162be62d87ea918ff9d78f  /home/runner/work/gestor/gestor/apk/app-release.apk
 Performing Streamed Install
 Success
 package:com.toby.gestor
@@ -63,7 +64,7 @@ java.lang.SecurityException: Package com.toby.gestor has not requested permissio
 mkdir: 'de': Read-only file system
 mkdir: 'prueba': Read-only file system
 Starting: Intent { cmp=com.toby.gestor/me.zhanghai.android.files.instinct.ui.ExplorarActivity }
--rw-r--r-- 1 runner runner 185135 Dec 20 02:06 /home/runner/work/_temp/prueba/pantalla-explorar.png
+-rw-r--r-- 1 runner runner 177328 Dec 20 02:21 /home/runner/work/_temp/prueba/pantalla-explorar.png
 == comprobando fallos en tiempo de ejecucion
 sin FATAL ni ANR
 crashpad_handler restantes: 0
