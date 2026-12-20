@@ -422,6 +422,8 @@ class ExplorarActivity : ComponentActivity() {
                     esComprimido = extension in setOf("zip", "rar", "7z", "tar", "gz", "xz"),
                     esVideo = extension in setOf("mp4", "mkv", "mov", "webm", "3gp"),
                     detalle = detalle(archivo),
+                    fechaCorta = SimpleDateFormat("dd/MM/yy", Locale.getDefault()).format(Date(archivo.lastModified())),
+                    pesoCorto = if (archivo.isDirectory) "" else Formatter.formatShortFileSize(this, archivo.length()),
                     metadatoDerecha = if (archivo.isDirectory) "" else Formatter.formatShortFileSize(
                         this, archivo.length()
                     ),

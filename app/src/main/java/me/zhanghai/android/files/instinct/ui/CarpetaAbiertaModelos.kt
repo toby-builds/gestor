@@ -43,6 +43,8 @@ data class ElementoCarpetaUi(
     val esFavorito: Boolean = false,
     val bloqueadaConClave: Boolean = false,
     val detalle: String,
+    val fechaCorta: String = "",
+    val pesoCorto: String = "",
     val metadatoDerecha: String,
     val tamanoBytes: Long,
     val ultimaModificacionMs: Long,
