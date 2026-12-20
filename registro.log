@@ -1,0 +1,375 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+
+> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]
+Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+License for package CMake 3.22.1 accepted.
+Preparing "Install CMake 3.22.1 v.3.22.1".
+"Install CMake 3.22.1 v.3.22.1" ready.
+Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+"Install CMake 3.22.1 v.3.22.1" complete.
+"Install CMake 3.22.1 v.3.22.1" finished.
+
+> Task :app:buildCMakeRelWithDebInfo[arm64-v8a]
+> Task :app:configureCMakeRelWithDebInfo[armeabi-v7a]
+> Task :app:buildCMakeRelWithDebInfo[armeabi-v7a]
+> Task :app:configureCMakeRelWithDebInfo[x86]
+> Task :app:buildCMakeRelWithDebInfo[x86]
+> Task :app:configureCMakeRelWithDebInfo[x86_64]
+> Task :app:buildCMakeRelWithDebInfo[x86_64]
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs
+> Task :app:mergeReleaseArtProfile
+> Task :app:stripReleaseDebugSymbols
+> Task :app:expandReleaseL8ArtProfileWildcards FROM-CACHE
+> Task :app:extractReleaseNativeSymbolTables FROM-CACHE
+> Task :app:mergeReleaseNativeDebugMetadata
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:compileReleaseAidl FROM-CACHE
+> Task :app:dataBindingMergeDependencyArtifactsRelease
+> Task :app:generateReleaseResValues FROM-CACHE
+> Task :app:extractReleaseSupportedLocales FROM-CACHE
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseLocaleConfig FROM-CACHE
+> Task :app:generateReleaseResources FROM-CACHE
+> Task :app:mergeReleaseResources FROM-CACHE
+> Task :app:packageReleaseResources FROM-CACHE
+> Task :app:processReleaseNavigationResources FROM-CACHE
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :app:dataBindingGenBaseClassesRelease FROM-CACHE
+> Task :app:generateReleaseBuildConfig FROM-CACHE
+> Task :app:generateReleaseRFile FROM-CACHE
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:compileReleaseNavigationResources FROM-CACHE
+> Task :app:checkReleaseAarMetadata
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :app:processReleaseMainManifest FROM-CACHE
+> Task :app:processReleaseManifest FROM-CACHE
+> Task :app:processReleaseManifestForPackage FROM-CACHE
+> Task :app:processReleaseResources FROM-CACHE
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseStartupProfile
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/about/AboutFragment.kt:33:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/about/AboutFragment.kt:34:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/app/AppInitializers.kt:64:5 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/app/AppInitializers.kt:64:15 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/coil/PathAttributesFetcher.kt:79:19 Cast is redundant.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/coil/PathAttributesFetcher.kt:80:20 Cast is redundant.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/compat/ParcelCompat.kt:25:16 'fun <T : Parcelable!> readParcelableList(p0: (Mutable)List<T!>, p1: ClassLoader?): (Mutable)List<T!>' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/compat/ParcelCompat.kt:35:27 'fun <T : Parcelable!> readParcelable(p0: ClassLoader?): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/compat/ParcelCompat.kt:65:47 'fun readSerializable(): Serializable?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/compat/ViewCompat.kt:18:42 Cast is redundant.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileaction/ArchivePasswordDialogFragment.kt:85:70 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filejob/FileJobConflictDialogFragment.kt:144:70 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filejob/FileJobConflictDialogFragment.kt:181:64 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filejob/FileJobConflictDialogFragment.kt:199:46 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Int'.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filejob/FileJobErrorDialogFragment.kt:79:36 'fun launchWhenStarted(block: suspend CoroutineScope.() -> Unit): Job' is deprecated. launchWhenStarted is deprecated as it can lead to wasted resources in some cases. Replace with suspending repeatOnLifecycle to run the block whenever the Lifecycle state is at least Lifecycle.State.STARTED.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filejob/FileJobs.kt:1055:17 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filejob/FileJobs.kt:1694:17 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filejob/FileJobs.kt:1839:17 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filejob/FileJobs.kt:1985:17 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filejob/FileJobs.kt:2105:17 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filejob/FileJobs.kt:2235:17 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListAdapter.kt:296:64 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListAdapter.kt:314:46 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Int'.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListAdapter.kt:323:49 Unnecessary non-null assertion (!!) on a non-null receiver of type 'TextView'.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListFragment.kt:198:9 'fun setHasOptionsMenu(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListFragment.kt:210:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListFragment.kt:211:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListFragment.kt:384:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListFragment.kt:385:15 'fun onCreateOptionsMenu(p0: Menu, p1: MenuInflater): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListFragment.kt:438:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListFragment.kt:439:15 'fun onPrepareOptionsMenu(p0: Menu): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListFragment.kt:446:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListFragment.kt:543:27 'fun onOptionsItemSelected(p0: MenuItem): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListLiveData.kt:40:19 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/FileListLiveData.kt:40:29 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/PathDialogFragment.kt:37:42 Redundant call of conversion method.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/PathObserver.kt:26:9 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/PathObserver.kt:26:19 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/PathObserver.kt:49:9 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/PathObserver.kt:49:19 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/SearchFileListLiveData.kt:36:19 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/filelist/SearchFileListLiveData.kt:36:29 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/FileLiveData.kt:37:9 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/FileLiveData.kt:37:19 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/FilePropertiesDialogFragment.kt:61:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/FilePropertiesDialogFragment.kt:62:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/FilePropertiesTabFragment.kt:39:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/FilePropertiesTabFragment.kt:40:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/apk/ApkInfoLiveData.kt:32:9 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/apk/ApkInfoLiveData.kt:32:19 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/apk/PermissionListAdapter.kt:39:41 'fun String.capitalize(locale: Locale): String' is deprecated. Use replaceFirstChar instead.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/apk/PermissionListLiveData.kt:27:9 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/apk/PermissionListLiveData.kt:27:19 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/audio/AudioInfoLiveData.kt:32:9 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/audio/AudioInfoLiveData.kt:32:19 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/checksum/ChecksumInfoLiveData.kt:32:19 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/checksum/ChecksumInfoLiveData.kt:32:29 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/image/ImageInfoLiveData.kt:38:9 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/image/ImageInfoLiveData.kt:38:19 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/permission/PrincipalListLiveData.kt:25:9 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/permission/PrincipalListLiveData.kt:25:19 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/video/VideoInfoLiveData.kt:33:9 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/fileproperties/video/VideoInfoLiveData.kt:33:19 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ftpserver/FtpServerFragment.kt:28:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ftpserver/FtpServerFragment.kt:29:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ftpserver/FtpServerUrl.kt:34:46 'static field CONNECTIVITY_ACTION: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/instinct/InstinctRepositorio.kt:67:61 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/instinct/InstinctRepositorio.kt:70:61 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/instinct/ui/BuscarScreen.kt:131:25 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/instinct/ui/CarpetaAbiertaScreen.kt:217:25 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/instinct/ui/ExplorarScreen.kt:170:29 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/navigation/BookmarkDirectory.kt:20:30 Non-public primary constructor is exposed via the generated 'copy()' method of the 'data' class.
+
+The generated 'copy()' will change its visibility in future releases.
+
+To suppress the warning do one of the following:
+- Annotate the data class with the '@ConsistentCopyVisibility' annotation.
+- Use the '-Xconsistent-data-class-copy-visibility' compiler flag.
+- Annotate the data class with the '@ExposedCopyVisibility' annotation 
+  (Discouraged, but can be used to keep binary compatibility).
+
+To learn more, see the documentation of the '@ConsistentCopyVisibility' and '@ExposedCopyVisibility' annotations.
+
+This will become an error in language version 2.5. See https://youtrack.jetbrains.com/issue/KT-11914.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/navigation/NavigationFragment.kt:36:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/navigation/NavigationFragment.kt:37:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/navigation/NavigationRecyclerView.kt:32:66 'static field statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/navigation/NavigationRecyclerView.kt:71:20 'val systemWindowInsetRight: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/navigation/NavigationRecyclerView.kt:73:20 'val systemWindowInsetLeft: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/navigation/NavigationRecyclerView.kt:77:27 'val systemWindowInsetTop: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/navigation/NavigationRecyclerView.kt:80:38 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/navigation/NavigationRecyclerView.kt:83:23 'fun replaceSystemWindowInsets(p0: Int, p1: Int, p2: Int, p3: Int): WindowInsets' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/navigation/NavigationRecyclerView.kt:84:20 'val systemWindowInsetLeft: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/navigation/NavigationRecyclerView.kt:85:20 'val systemWindowInsetRight: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/navigation/NavigationRecyclerView.kt:92:39 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/navigation/StandardDirectory.kt:12:30 Non-public primary constructor is exposed via the generated 'copy()' method of the 'data' class.
+
+The generated 'copy()' will change its visibility in future releases.
+
+To suppress the warning do one of the following:
+- Annotate the data class with the '@ConsistentCopyVisibility' annotation.
+- Use the '-Xconsistent-data-class-copy-visibility' compiler flag.
+- Annotate the data class with the '@ExposedCopyVisibility' annotation 
+  (Discouraged, but can be used to keep binary compatibility).
+
+To learn more, see the documentation of the '@ConsistentCopyVisibility' and '@ExposedCopyVisibility' annotations.
+
+This will become an error in language version 2.5. See https://youtrack.jetbrains.com/issue/KT-11914.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/archive/ArchiveFileSystem.kt:234:42 'fun <T : Parcelable!> readParcelable(p0: ClassLoader?): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/common/AccessModes.kt:21:13 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/common/CopyOptions.kt:55:21 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/common/LinkOptions.kt:25:13 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/common/OpenOptions.kt:53:17 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/common/PollingWatchService.kt:186:82 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/common/PollingWatchService.kt:187:46 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/common/PollingWatchService.kt:187:85 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/common/PosixFileMode.kt:124:17 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/document/DocumentFileSystemProvider.kt:242:43 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ParcelFileDescriptor'.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/document/resolver/DocumentResolver.kt:449:13 'fun delete(uri: Uri): Unit' is deprecated.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/linux/LocalLinuxFileSystemProvider.kt:239:15 Cast is redundant.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/remote/IInterfaceExtensions.kt:34:9 Wrong invocation kind 'EXACTLY_ONCE' for 'block: T.() -> R' specified, the actual invocation kind is 'AT_MOST_ONCE'.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/remote/ParcelableCopyOptions.kt:20:28 'fun <T : Parcelable!> readParcelable(p0: ClassLoader?): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/remote/ParcelableObject.kt:16:16 'fun <T : Parcelable!> readParcelable(p0: ClassLoader?): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/remote/ParcelableSerializable.kt:16:55 'fun readSerializable(): Serializable?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/webdav/client/DavResourceCompat.kt:35:55 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/provider/webdav/client/DavResourceCompat.kt:60:14 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/settings/BookmarkDirectoryListFragment.kt:54:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/settings/BookmarkDirectoryListFragment.kt:55:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/settings/RootStrategyPreference.kt:44:48 'static field yes: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/settings/SettingsActivity.kt:73:9 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/settings/SettingsFragment.kt:28:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/settings/SettingsFragment.kt:29:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/settings/SettingsPreferenceFragment.kt:32:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/settings/SettingsPreferenceFragment.kt:33:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/settings/StandardDirectoryListFragment.kt:28:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/settings/StandardDirectoryListFragment.kt:29:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/settings/StandardDirectoryListPreferenceFragment.kt:27:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/settings/StandardDirectoryListPreferenceFragment.kt:28:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/AddDocumentTreeFragment.kt:23:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/AddDocumentTreeFragment.kt:24:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/AddExternalStorageShortcutFragment.kt:24:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/AddExternalStorageShortcutFragment.kt:25:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/AddLanSmbServerFragment.kt:48:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/AddLanSmbServerFragment.kt:49:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/EditFtpServerFragment.kt:52:24 'fun launchWhenStarted(block: suspend CoroutineScope.() -> Unit): Job' is deprecated. launchWhenStarted is deprecated as it can lead to wasted resources in some cases. Replace with suspending repeatOnLifecycle to run the block whenever the Lifecycle state is at least Lifecycle.State.STARTED.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/EditFtpServerFragment.kt:70:33 'fun launchWhenCreated(block: suspend CoroutineScope.() -> Unit): Job' is deprecated. launchWhenCreated is deprecated as it can lead to wasted resources in some cases. Replace with suspending repeatOnLifecycle to run the block whenever the Lifecycle state is at least Lifecycle.State.CREATED.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/EditSftpServerFragment.kt:59:24 'fun launchWhenStarted(block: suspend CoroutineScope.() -> Unit): Job' is deprecated. launchWhenStarted is deprecated as it can lead to wasted resources in some cases. Replace with suspending repeatOnLifecycle to run the block whenever the Lifecycle state is at least Lifecycle.State.STARTED.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/EditSftpServerFragment.kt:80:33 'fun launchWhenCreated(block: suspend CoroutineScope.() -> Unit): Job' is deprecated. launchWhenCreated is deprecated as it can lead to wasted resources in some cases. Replace with suspending repeatOnLifecycle to run the block whenever the Lifecycle state is at least Lifecycle.State.CREATED.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/EditSmbServerFragment.kt:51:24 'fun launchWhenStarted(block: suspend CoroutineScope.() -> Unit): Job' is deprecated. launchWhenStarted is deprecated as it can lead to wasted resources in some cases. Replace with suspending repeatOnLifecycle to run the block whenever the Lifecycle state is at least Lifecycle.State.STARTED.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/EditSmbServerFragment.kt:69:33 'fun launchWhenCreated(block: suspend CoroutineScope.() -> Unit): Job' is deprecated. launchWhenCreated is deprecated as it can lead to wasted resources in some cases. Replace with suspending repeatOnLifecycle to run the block whenever the Lifecycle state is at least Lifecycle.State.CREATED.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/EditWebDavServerFragment.kt:54:24 'fun launchWhenStarted(block: suspend CoroutineScope.() -> Unit): Job' is deprecated. launchWhenStarted is deprecated as it can lead to wasted resources in some cases. Replace with suspending repeatOnLifecycle to run the block whenever the Lifecycle state is at least Lifecycle.State.STARTED.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/EditWebDavServerFragment.kt:72:33 'fun launchWhenCreated(block: suspend CoroutineScope.() -> Unit): Job' is deprecated. launchWhenCreated is deprecated as it can lead to wasted resources in some cases. Replace with suspending repeatOnLifecycle to run the block whenever the Lifecycle state is at least Lifecycle.State.CREATED.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/LanSmbServerListLiveData.kt:43:23 'class AsyncTask<Params : Any!, Progress : Any!, Result : Any!> : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/LanSmbServerListLiveData.kt:43:33 'static field THREAD_POOL_EXECUTOR: Executor!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/StorageListFragment.kt:44:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/storage/StorageListFragment.kt:45:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/theme/night/NightMode.kt:14:33 'static field MODE_NIGHT_AUTO_TIME: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorAppBarLayout.kt:40:41 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorAppBarLayout.kt:43:24 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorAppBarLayout.kt:47:9 'fun addLiftOnScrollListener(p0: AppBarLayout.LiftOnScrollListener): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingFrameLayout.kt:55:37 'val systemWindowInsetLeft: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingFrameLayout.kt:55:75 'val systemWindowInsetRight: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingFrameLayout.kt:57:14 'fun setSystemWindowInsets(p0: Insets): WindowInsetsCompat.Builder' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingFrameLayout.kt:57:62 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingFrameLayout.kt:74:75 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingFrameLayout.kt:78:53 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingFrameLayout.kt:129:36 'val systemWindowInsetTop: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingFrameLayout.kt:129:72 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingLinearLayout.kt:55:37 'val systemWindowInsetLeft: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingLinearLayout.kt:55:75 'val systemWindowInsetRight: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingLinearLayout.kt:57:14 'fun setSystemWindowInsets(p0: Insets): WindowInsetsCompat.Builder' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingLinearLayout.kt:57:62 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingLinearLayout.kt:75:75 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingLinearLayout.kt:79:53 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingLinearLayout.kt:130:36 'val systemWindowInsetTop: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/CoordinatorScrollingLinearLayout.kt:130:72 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/FitsSystemWindowsAppBarLayout.kt:33:33 'val systemWindowInsetLeft: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/FitsSystemWindowsAppBarLayout.kt:33:77 'val systemWindowInsetRight: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/MaterialPreferenceDialogFragmentCompat.kt:37:24 'val targetFragment: Fragment?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:50:32 'fun replaceSystemWindowInsets(p0: Int, p1: Int, p2: Int, p3: Int): WindowInsets' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:51:36 'val systemWindowInsetLeft: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:51:66 'val systemWindowInsetTop: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:52:36 'val systemWindowInsetRight: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:57:32 'fun replaceSystemWindowInsets(p0: Int, p1: Int, p2: Int, p3: Int): WindowInsets' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:58:36 'val systemWindowInsetLeft: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:58:69 'val systemWindowInsetRight: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:59:36 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:69:23 'fun consumeSystemWindowInsets(): WindowInsets' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:81:35 'fun replaceSystemWindowInsets(p0: Int, p1: Int, p2: Int, p3: Int): WindowInsets' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:82:39 'val systemWindowInsetLeft: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:83:40 'val systemWindowInsetTop: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:84:39 'val systemWindowInsetRight: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:85:39 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:88:35 'fun replaceSystemWindowInsets(p0: Int, p1: Int, p2: Int, p3: Int): WindowInsets' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:89:39 'val systemWindowInsetLeft: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:90:39 'val systemWindowInsetTop: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:91:39 'val systemWindowInsetRight: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentBarLayout.kt:92:40 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:47:32 'fun replaceSystemWindowInsets(p0: Int, p1: Int, p2: Int, p3: Int): WindowInsets' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:48:36 'val systemWindowInsetLeft: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:48:66 'val systemWindowInsetTop: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:49:36 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:54:32 'fun replaceSystemWindowInsets(p0: Int, p1: Int, p2: Int, p3: Int): WindowInsets' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:56:36 'val systemWindowInsetTop: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:56:65 'val systemWindowInsetRight: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:57:36 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:67:23 'fun consumeSystemWindowInsets(): WindowInsets' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:79:35 'fun replaceSystemWindowInsets(p0: Int, p1: Int, p2: Int, p3: Int): WindowInsets' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:80:40 'val systemWindowInsetLeft: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:81:39 'val systemWindowInsetTop: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:82:39 'val systemWindowInsetRight: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:83:39 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:86:35 'fun replaceSystemWindowInsets(p0: Int, p1: Int, p2: Int, p3: Int): WindowInsets' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:87:39 'val systemWindowInsetLeft: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:88:39 'val systemWindowInsetTop: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:89:40 'val systemWindowInsetRight: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/PersistentDrawerLayout.kt:91:39 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/ScrollingViewOnApplyWindowInsetsListener.kt:27:44 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/ScrollingViewOnApplyWindowInsetsListener.kt:29:50 'val systemWindowInsetBottom: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/ui/TabFragmentPagerAdapter.kt:15:5 'class FragmentPagerAdapter : PagerAdapter' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/AbstractLocalCursor.kt:171:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/AbstractLocalCursor.kt:173:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/BundleExtensions.kt:15:12 'fun <T : Parcelable!> getParcelable(p0: String?): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/BundleExtensions.kt:20:12 'fun getParcelableArray(p0: String?): Array<(out) Parcelable!>?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/BundleExtensions.kt:25:12 'fun <T : Parcelable!> getParcelableArrayList(p0: String?): ArrayList<T!>?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/BundleExtensions.kt:30:12 'fun <T : Parcelable!> getSparseParcelableArray(p0: String?): SparseArray<T!>?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/FragmentExtensions.kt:184:9 'fun startActivityForResult(p0: Intent, p1: Int, p2: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/GeocoderExtensions.kt:23:9 'fun getFromLocation(p0: Double, p1: Double, p2: Int): (Mutable)List<Address!>?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/InetAddressExtensions.kt:16:32 'val connectionInfo: WifiInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/InetAddressExtensions.kt:20:32 'val ipAddress: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/IntentExtensions.kt:82:12 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/IntentExtensions.kt:87:12 'fun getParcelableArrayExtra(p0: String!): Array<(out) Parcelable!>?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/IntentExtensions.kt:92:12 'fun <T : Parcelable!> getParcelableArrayListExtra(p0: String!): ArrayList<T!>?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/IntentPathExtensions.kt:69:30 'fun getSerializableExtra(p0: String!): Serializable?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/PackageManagerExtensions.kt:24:9 Wrong invocation kind 'EXACTLY_ONCE' for 'block: () -> T' specified, the actual invocation kind is 'AT_MOST_ONCE'.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/Parcelers.kt:24:56 'fun <T : Parcelable!> readParcelable(p0: ClassLoader?): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:84:13 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:84:45 'static field SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:86:9 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:87:13 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:87:40 'static field SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:88:22 'static field SYSTEM_UI_FLAG_LAYOUT_STABLE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:90:13 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:90:44 'static field SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:95:13 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:95:45 'static field SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:97:9 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:98:13 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:98:40 'static field SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:99:22 'static field SYSTEM_UI_FLAG_LAYOUT_STABLE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:101:13 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:101:44 'static field SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:124:5 This is a delicate API and its use requires care. Make sure you fully read and understand documentation of the declaration that is marked as a delicate API.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:147:5 This is a delicate API and its use requires care. Make sure you fully read and understand documentation of the declaration that is marked as a delicate API.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:159:5 This is a delicate API and its use requires care. Make sure you fully read and understand documentation of the declaration that is marked as a delicate API.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:182:5 This is a delicate API and its use requires care. Make sure you fully read and understand documentation of the declaration that is marked as a delicate API.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:211:5 This is a delicate API and its use requires care. Make sure you fully read and understand documentation of the declaration that is marked as a delicate API.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:233:5 This is a delicate API and its use requires care. Make sure you fully read and understand documentation of the declaration that is marked as a delicate API.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/ViewExtensions.kt:243:80 'static field HIDE_NOT_ALWAYS: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/util/WakeWifiLock.kt:17:48 'static field WIFI_MODE_FULL_HIGH_PERF: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/image/ImageViewerFragment.kt:65:9 'fun setHasOptionsMenu(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/image/ImageViewerFragment.kt:77:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/image/ImageViewerFragment.kt:78:15 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/image/ImageViewerFragment.kt:90:25 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/image/ImageViewerFragment.kt:140:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/image/ImageViewerFragment.kt:141:15 'fun onCreateOptionsMenu(p0: Menu, p1: MenuInflater): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/image/ImageViewerFragment.kt:146:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/image/ImageViewerFragment.kt:156:27 'fun onOptionsItemSelected(p0: MenuItem): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/text/TextEditorFragment.kt:60:9 'fun setHasOptionsMenu(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/text/TextEditorFragment.kt:62:24 'fun launchWhenStarted(block: suspend CoroutineScope.() -> Unit): Job' is deprecated. launchWhenStarted is deprecated as it can lead to wasted resources in some cases. Replace with suspending repeatOnLifecycle to run the block whenever the Lifecycle state is at least Lifecycle.State.STARTED.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/text/TextEditorFragment.kt:103:33 'fun launchWhenCreated(block: suspend CoroutineScope.() -> Unit): Job' is deprecated. launchWhenCreated is deprecated as it can lead to wasted resources in some cases. Replace with suspending repeatOnLifecycle to run the block whenever the Lifecycle state is at least Lifecycle.State.CREATED.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/text/TextEditorFragment.kt:137:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/text/TextEditorFragment.kt:138:15 'fun onCreateOptionsMenu(p0: Menu, p1: MenuInflater): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/text/TextEditorFragment.kt:143:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/text/TextEditorFragment.kt:144:15 'fun onPrepareOptionsMenu(p0: Menu): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/text/TextEditorFragment.kt:150:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/gestor/gestor/app/src/main/java/me/zhanghai/android/files/viewer/text/TextEditorFragment.kt:164:27 'fun onOptionsItemSelected(p0: MenuItem): Boolean' is deprecated. Deprecated in Java.
+
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:processReleaseJavaRes
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:mergeReleaseJavaResource
+> Task :app:produceReleaseComposeMapping
+> Task :app:reportReleaseComposeMappingErrors
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:minifyReleaseWithR8
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:convertShrunkResourcesToBinaryRelease FROM-CACHE
+> Task :app:optimizeReleaseResources FROM-CACHE
+> Task :app:l8DexDesugarLibRelease
+> Task :app:mergeReleaseComposeMapping FROM-CACHE
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797733354274.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/gestor/gestor/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 5m 31s
+69 actionable tasks: 44 executed, 25 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html
