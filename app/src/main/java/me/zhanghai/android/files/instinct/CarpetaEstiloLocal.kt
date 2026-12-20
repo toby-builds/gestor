@@ -16,13 +16,14 @@ object CarpetaEstiloLocal {
     private const val KEY_MAPA_JSON = "mapa_estilos_json"
 
     val coloresEtiqueta: List<Pair<String, String>> = listOf(
-        "Rojo" to "#E53935",
-        "Naranja" to "#FB8C00",
-        "Amarillo" to "#FDD835",
-        "Verde" to "#43A047",
-        "Azul" to "#1E88E5",
-        "Morado" to "#8E24AA",
-        "Gris" to "#757575"
+        // Tonos suaves, como los puntos de etiqueta del Archivos de Apple.
+        "Rojo" to "#FF7B72",
+        "Naranja" to "#FFB55E",
+        "Amarillo" to "#FFD86B",
+        "Verde" to "#7ED08A",
+        "Azul" to "#6FB3F2",
+        "Morado" to "#C08BE0",
+        "Gris" to "#B0B0B5"
     )
 
     fun guardarEstilo(context: Context, estilo: EstiloCarpeta) {

@@ -215,7 +215,13 @@ class ExplorarActivity : me.zhanghai.android.files.app.AppActivity() {
                             )
                             else -> ExplorarScreen(
                                 estado = estadoExplorar,
-                                onVolver = { },
+                                onVolver = {
+                                    estadoExplorar = if (estadoExplorar.barraLateralAbierta) {
+                                        estadoExplorar.copy(barraLateralAbierta = false)
+                                    } else {
+                                        estadoExplorar.copy(consultaBusqueda = "", elementos = leerCarpeta(rutaDeUbicacion(estadoExplorar.ubicacionActivaId)))
+                                    }
+                                },
                                 onAbrirSelectorCarpeta = { estadoExplorar = estadoExplorar.copy(barraLateralAbierta = true) },
                                 onTogglePlegarUbicaciones = {
                                     estadoExplorar = estadoExplorar.copy(ubicacionesPlegadas = !estadoExplorar.ubicacionesPlegadas)
@@ -265,7 +271,14 @@ class ExplorarActivity : me.zhanghai.android.files.app.AppActivity() {
                                     )
                                 },
                                 onCambiarBusqueda = { texto ->
-                                    estadoExplorar = estadoExplorar.copy(consultaBusqueda = texto)
+                                    val todos = leerCarpeta(rutaDeUbicacion(estadoExplorar.ubicacionActivaId))
+                                    val filtrados = if (texto.isBlank()) todos else todos.filter {
+                                        it.nombre.contains(texto, ignoreCase = true)
+                                    }
+                                    estadoExplorar = estadoExplorar.copy(
+                                        consultaBusqueda = texto,
+                                        elementos = filtrados
+                                    )
                                 },
                                 onAbrirMenuMas = { estadoExplorar = estadoExplorar.copy(menuMasAbierto = it) },
                                 onCambiarModoVista = { estadoExplorar = estadoExplorar.copy(modoVista = it) },
@@ -351,6 +364,28 @@ class ExplorarActivity : me.zhanghai.android.files.app.AppActivity() {
             .show()
     }
 
+    /** Apple muestra las carpetas del sistema en el idioma del telefono; hacemos lo mismo. */
+    private fun nombreEnEspanol(nombre: String): String = when (nombre) {
+        "Download", "Downloads" -> "Descargas"
+        "DCIM" -> "Camara"
+        "Documents" -> "Documentos"
+        "Pictures" -> "Imagenes"
+        "Movies" -> "Peliculas"
+        "Music" -> "Musica"
+        "Alarms" -> "Alarmas"
+        "Audiobooks" -> "Audiolibros"
+        "Ringtones" -> "Tonos"
+        "Notifications" -> "Notificaciones"
+        "Podcasts" -> "Podcasts"
+        "Android" -> "Android"
+        else -> nombre
+    }
+
+    private fun rutaDeUbicacion(id: String): String = when (id) {
+        "descargas" -> "/storage/emulated/0/Download"
+        else -> "/storage/emulated/0"
+    }
+
     private fun estadoInicial(): EstadoExplorarUi = EstadoExplorarUi(
         tituloPantalla = "En mi telefono",
         ubicacionActivaId = "en_mi_telefono",
@@ -389,7 +424,7 @@ class ExplorarActivity : me.zhanghai.android.files.app.AppActivity() {
             .map { archivo ->
                 ElementoExplorar(
                     id = archivo.absolutePath,
-                    nombre = archivo.name,
+                    nombre = nombreEnEspanol(archivo.name),
                     ruta = archivo.absolutePath,
                     esCarpeta = archivo.isDirectory,
                     detalle = detalle(archivo)
@@ -406,7 +441,7 @@ class ExplorarActivity : me.zhanghai.android.files.app.AppActivity() {
                 val extension = archivo.name.substringAfterLast('.', "").lowercase(Locale.ROOT)
                 ElementoCarpetaUi(
                     id = archivo.absolutePath,
-                    nombre = archivo.name,
+                    nombre = nombreEnEspanol(archivo.name),
                     ruta = archivo.absolutePath,
                     esCarpeta = archivo.isDirectory,
                     esComprimido = extension in setOf("zip", "rar", "7z", "tar", "gz", "xz"),
@@ -513,7 +548,7 @@ class ExplorarActivity : me.zhanghai.android.files.app.AppActivity() {
             .map { archivo ->
                 ElementoExplorar(
                     id = archivo.absolutePath,
-                    nombre = archivo.name,
+                    nombre = nombreEnEspanol(archivo.name),
                     ruta = archivo.absolutePath,
                     esCarpeta = archivo.isDirectory,
                     detalle = detalle(archivo)
