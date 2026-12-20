@@ -64,6 +64,7 @@
         <!-- Replica de la pantalla Explorar, tal como la tiene el Archivos de Apple. -->
         <activity
             android:name="me.zhanghai.android.files.instinct.ui.ExplorarActivity"
+            android:enabled="${launcherReplica}"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.MaterialFiles">
@@ -72,6 +73,21 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+
+        <!-- En la version clasica el icono del telefono es el gestor de siempre. -->
+        <activity-alias
+            android:name="me.zhanghai.android.files.FileListLauncherAlias"
+            android:enabled="${launcherClasico}"
+            android:exported="true"
+            android:icon="@mipmap/launcher_icon"
+            android:label="@string/gestor_clasico_label"
+            android:targetActivity="me.zhanghai.android.files.filelist.FileListActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <activity
             android:name="me.zhanghai.android.files.filelist.FileListActivity"

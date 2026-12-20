@@ -45,6 +45,7 @@ data class GeometriaAppleFiles(
     val tamanoMiniaturaLista: Dp,
     val tamanoMiniaturaCuadricula: Dp,
     val altoBuscador: Dp,
+    val espacioHorizontal: Dp,
     val radioTarjeta: Dp,
     val radioCampo: Dp,
     val radioHoja: Dp
@@ -147,6 +148,7 @@ object EstilosExplorar {
         tamanoMiniaturaLista = MetricasAppleFiles.tamanoMiniaturaLista,
         tamanoMiniaturaCuadricula = MetricasAppleFiles.tamanoMiniaturaCuadricula,
         altoBuscador = MetricasAppleFiles.altoBuscador,
+        espacioHorizontal = MetricasAppleFiles.margenLateral,
         radioTarjeta = 14.dp,
         radioCampo = 12.dp,
         radioHoja = 16.dp

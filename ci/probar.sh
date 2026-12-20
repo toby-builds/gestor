@@ -49,32 +49,32 @@ timeout 300 bash -c 'until adb shell pm path android | grep -q package; do sleep
 adb root || true
 adb shell settings put global window_animation_scale 0 || true
 
-apk=$(ls -1 "$raiz"/apk/*.apk 2>/dev/null | head -1)
-if [ -z "$apk" ]; then
-  apk=$(ls -1 "$raiz"/apk/*/*.apk 2>/dev/null | head -1)
-fi
-if [ -z "$apk" ]; then
-  apk=$(find "$raiz" -name '*.apk' 2>/dev/null | head -1)
-fi
-echo "APK encontrado: [$apk]"
-if [ -z "$apk" ]; then
+rep=$(find "$raiz"/apk -path '*replica*' -name '*.apk' 2>/dev/null | head -1)
+cla=$(find "$raiz"/apk -path '*clasico*' -name '*.apk' 2>/dev/null | head -1)
+if [ -z "$rep" ]; then rep=$(ls -1 "$raiz"/apk/*.apk 2>/dev/null | head -1); fi
+echo "APK replica: [$rep]"
+echo "APK clasico: [$cla]"
+if [ -z "$rep" ]; then
   echo "NO HAY APK PARA INSTALAR"
   exit 1
 fi
-ls -l "$apk"
-sha256sum "$apk" || true
+ls -l "$rep" ${cla:+"$cla"} || true
+sha256sum "$rep" ${cla:+"$cla"} || true
 
-timeout 300 adb install -r "$apk"
+timeout 300 adb install -r "$rep"
+if [ -n "$cla" ]; then timeout 300 adb install -r "$cla" || echo "el clasico no instalo"; fi
 adb shell pm list packages | grep -i toby || true
 adb shell appops set com.toby.gestor MANAGE_EXTERNAL_STORAGE allow || true
 adb shell pm grant com.toby.gestor android.permission.READ_MEDIA_IMAGES || true
+adb shell appops set com.toby.gestor.clasico MANAGE_EXTERNAL_STORAGE allow || true
+adb shell pm grant com.toby.gestor.clasico android.permission.READ_MEDIA_IMAGES || true
 adb shell mkdir -p "/sdcard/toby de prueba" || true
 
 timeout 120 adb shell am start -n com.toby.gestor/me.zhanghai.android.files.instinct.ui.ExplorarActivity || true
 sleep 12
 adb exec-out screencap -p > "$dest/pantalla-explorar.png" || true
-adb shell am start -n com.toby.gestor/me.zhanghai.android.files.filelist.FileListActivity || true
-sleep 8
+timeout 120 adb shell am start -n com.toby.gestor.clasico/me.zhanghai.android.files.filelist.FileListActivity || true
+sleep 10
 adb exec-out screencap -p > "$dest/pantalla-clasica.png" || true
 adb logcat -d -v threadtime > "$dest/logcat.txt" || true
 ls -l "$dest"/pantalla-*.png || true

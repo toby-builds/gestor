@@ -63,7 +63,7 @@ jobs:
       - name: Compilar
         run: |
           set -o pipefail
-          bash ./gradlew --no-daemon :app:assembleRelease 2>&1 | tee build.log
+          bash ./gradlew --no-daemon :app:assembleReplicaRelease :app:assembleClasicoRelease 2>&1 | tee build.log
 
       - name: Mandar el fallo a la cola
         if: always()
@@ -132,13 +132,16 @@ jobs:
         if: success()
         run: |
           set -e
-          apk=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
-          echo "APK: $apk"
-          test -n "$apk"
-          ls -l "$apk"
-          file "$apk" || true
-          unzip -l "$apk" | head -15
-          sha256sum "$apk" | tee sha256.txt
+          rep=$(find app/build/outputs/apk/replica -name '*.apk' | head -1)
+          cla=$(find app/build/outputs/apk/clasico -name '*.apk' | head -1)
+          echo "replica: $rep"
+          echo "clasico: $cla"
+          test -n "$rep"
+          test -n "$cla"
+          ls -l "$rep" "$cla"
+          unzip -l "$rep" | head -8
+          unzip -l "$cla" | head -8
+          sha256sum "$rep" "$cla" | tee sha256.txt
           test -s sha256.txt
 
       - name: Dejar el APK como artefacto para la prueba
@@ -146,7 +149,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: app/build/outputs/apk/release/*.apk
+          path: app/build/outputs/apk/*/release/*.apk
           retention-days: 7
 
       - name: Dejar el APK en la rama apk
@@ -155,16 +158,19 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          apk=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
-          test -n "$apk"
-          ls -l "$apk"
+          rep=$(find app/build/outputs/apk/replica -name '*.apk' | head -1)
+          cla=$(find app/build/outputs/apk/clasico -name '*.apk' | head -1)
+          test -n "$rep"
+          test -n "$cla"
+          ls -l "$rep" "$cla"
           git config user.name "compilador"
           git config user.email "compilador@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git checkout --orphan apk-tmp
           git rm -rf --cached . >/dev/null
-          cp "$apk" gestor.apk
-          git add -f gestor.apk
+          cp "$rep" gestor.apk
+          cp "$cla" gestor-clasico.apk
+          git add -f gestor.apk gestor-clasico.apk
           git commit -m "gestor $(date -u +%Y-%m-%dT%H:%M)"
           git push -f origin HEAD:apk
 
@@ -226,7 +232,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -x
           origen="${RUNNER_TEMP:-/tmp}/prueba"
           echo "origen: $origen"
           ls -l "$origen" || true

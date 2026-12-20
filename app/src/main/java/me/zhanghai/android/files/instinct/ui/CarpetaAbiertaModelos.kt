@@ -47,6 +47,8 @@ data class ElementoCarpetaUi(
     val tamanoBytes: Long,
     val ultimaModificacionMs: Long,
     val extension: String,
+    val fechaCorta: String = "",
+    val pesoCorto: String = "",
     val etiquetaColorHex: String? = null,
     val etiquetaNombre: String? = null,
     val emojiCarpeta: String? = null
