@@ -133,15 +133,6 @@ class ExplorarActivity : ComponentActivity() {
                             enCarpeta -> CarpetaAbiertaScreen(
                                 estado = estadoCarpeta,
                                 onVolver = { enCarpeta = false },
-                                onAbrirBuscar = {
-                                    estadoBuscar = estadoBuscar.copy(
-                                        ubicacionActualRuta = estadoCarpeta.rutaCarpeta,
-                                        ubicacionActualTitulo = estadoCarpeta.tituloCarpeta,
-                                        campoEnfocado = true,
-                                        tecladoVisible = true
-                                    )
-                                    enBuscar = true
-                                },
                                 onCambiarBusqueda = { texto ->
                                     estadoCarpeta = estadoCarpeta.copy(consultaBusqueda = texto)
                                 },
