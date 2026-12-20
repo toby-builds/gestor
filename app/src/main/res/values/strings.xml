@@ -8,6 +8,7 @@
 <resources>
 
     <string name="app_name">Gestor</string>
+    <string name="gestor_clasico_label">Gestor clasico</string>
 
     <string name="close">Close</string>
     <string name="copy">Copy</string>
