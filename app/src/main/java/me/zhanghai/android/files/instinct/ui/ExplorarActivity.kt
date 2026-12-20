@@ -511,7 +511,7 @@ class ExplorarActivity : me.zhanghai.android.files.app.AppActivity() {
         val hijos = carpeta.listFiles() ?: return
         for (hijo in hijos) {
             if (hijo.isHidden) continue
-            val nombre = hijo.name
+            val nombre = nombreEnEspanol(hijo.name)
             if (nombre.lowercase(Locale.ROOT).contains(texto)) {
                 val extension = nombre.substringAfterLast('.', "").lowercase(Locale.ROOT)
                 salida.add(

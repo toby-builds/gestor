@@ -86,7 +86,7 @@ fun ExplorarScreen(
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(top = 8.dp, bottom = 104.dp)
+            contentPadding = PaddingValues(top = 8.dp, bottom = 168.dp)
         ) {
             item {
                 Row(
@@ -230,24 +230,6 @@ fun ExplorarScreen(
                             }
                         }
                     }
-                }
-            }
-
-            item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(onClick = onAbrirEtiquetas)
-                        .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    TextoExplorar(
-                        text = "Etiquetas",
-                        color = colores.textoSecundario,
-                        style = EstilosExplorar.Tipografia.cabeceraSeccion,
-                        modifier = Modifier.weight(1f)
-                    )
-                    TextoExplorar("›", colores.textoSecundario, EstilosExplorar.Tipografia.filaTitulo)
                 }
             }
 

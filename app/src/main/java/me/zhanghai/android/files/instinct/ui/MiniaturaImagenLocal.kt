@@ -135,16 +135,14 @@ fun MiniaturaRealORespaldo(
     val tamanoPx = with(density) { tamano.roundToPx().coerceAtLeast(48) }
 
     if (esCarpeta) {
+        // Un solo icono de carpeta, sin recuadro de color detras.
         Box(
-            modifier = modifier
-                .size(width = tamano, height = tamano * 0.81f)
-                .clip(RoundedCornerShape(10.dp))
-                .background(colorTinte),
+            modifier = modifier.size(width = tamano, height = tamano * 0.81f),
             contentAlignment = Alignment.Center
         ) {
             BasicText(
                 text = if (bloqueadaConClave) "🔒" else (emojiCarpeta ?: "📁"),
-                color = { Color.White },
+                color = { Color.Unspecified },
                 style = TextStyle(fontSize = MetricasAppleFiles.tamanoIconoMiniatura)
             )
         }
