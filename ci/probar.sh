@@ -32,6 +32,9 @@ print(json.dumps({"id": "prueba-" + os.environ.get("GITHUB_RUN_ID", "0"),
 
 trap 'enviar fallo_prueba' ERR
 
+echo "COLA_DEVICE_KEY definida: $([ -n "${COLA_DEVICE_KEY:-}" ] && echo si || echo no)"
+echo "curl: $(command -v curl || echo no hay)"
+enviar prueba_inicio
 echo "pwd=$(pwd)"
 echo "raiz=$raiz"
 echo "dest=$dest"
@@ -79,5 +82,8 @@ if grep -E "FATAL EXCEPTION|ANR in com.toby.gestor" "$dest/logcat.txt"; then
   exit 1
 fi
 echo "sin FATAL ni ANR"
+# Los crashpad_handler que quedan vivos son los que dejan el trabajo colgado esperando.
+pkill -f crashpad_handler || true
+echo "crashpad_handler restantes: $(pgrep -fc crashpad_handler || echo 0)"
 trap - ERR
 enviar prueba_ok

@@ -169,6 +169,8 @@ jobs:
           git push -f origin HEAD:apk
 
   probar:
+    # Solo a mano: el emulador queda para la entrega, no para cada push.
+    if: github.event_name == 'workflow_dispatch'
     needs: compilar
     runs-on: ubuntu-24.04
     timeout-minutes: 45
