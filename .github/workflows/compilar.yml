@@ -30,6 +30,9 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Cache de Gradle
+        uses: gradle/actions/setup-gradle@v6
+
       - name: Poner la clave del aparato
         env:
           COLA_DEVICE_KEY: ${{ secrets.COLA_DEVICE_KEY }}
@@ -117,6 +120,19 @@ jobs:
           path: build.log
           retention-days: 7
 
+      - name: Validar el APK
+        if: success()
+        run: |
+          set -e
+          apk=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
+          echo "APK: $apk"
+          test -n "$apk"
+          ls -l "$apk"
+          file "$apk" || true
+          unzip -l "$apk" | head -15
+          sha256sum "$apk" | tee sha256.txt
+          test -s sha256.txt
+
       - name: Dejar el APK como artefacto para la prueba
         if: success()
         uses: actions/upload-artifact@v4
@@ -160,6 +176,15 @@ jobs:
           name: apk
           path: apk
 
+      - name: Comprobar que el APK bajo
+        run: |
+          set -e
+          ls -lR apk | head -20
+          apk=$(find apk -name '*.apk' | head -1)
+          echo "APK bajado: $apk"
+          test -n "$apk"
+          test -s "$apk"
+
       - name: Abrir KVM para el emulador
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -173,7 +198,7 @@ jobs:
           target: default
           arch: x86_64
           profile: pixel_6
-          cores: 1
+          cores: 2
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash ci/probar.sh

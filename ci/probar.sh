@@ -5,7 +5,7 @@ cd "$raiz" || true
 log="$raiz/install.txt"
 : > "$log"
 exec >> "$log" 2>&1
-set -x
+set -ex
 echo "pwd=$(pwd)"
 echo "raiz=$raiz"
 ls -l "$raiz" | head -25
@@ -26,8 +26,10 @@ if [ -z "$apk" ]; then
   echo "NO HAY APK PARA INSTALAR"
   exit 1
 fi
+ls -l "$apk"
+sha256sum "$apk" || true
 
-adb install -r "$apk" || adb install -r -t "$apk" || true
+adb install -r "$apk"
 adb shell pm list packages | grep -i toby || true
 adb shell appops set com.toby.gestor MANAGE_EXTERNAL_STORAGE allow || true
 adb shell pm grant com.toby.gestor android.permission.READ_MEDIA_IMAGES || true
