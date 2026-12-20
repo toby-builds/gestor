@@ -44,6 +44,18 @@ jobs:
           sed -i "s/SIN_CLAVE/$COLA_DEVICE_KEY/" "$f"
           grep -q "$COLA_DEVICE_KEY" "$f"
 
+      - name: Probar que la clave del aparato abre la cola
+        env:
+          COLA_DEVICE_KEY: ${{ secrets.COLA_DEVICE_KEY }}
+        run: |
+          set -e
+          codigo=$(curl -s -o /tmp/respuesta-cola.txt -w '%{http_code}' -X POST             -H "x-clave: $COLA_DEVICE_KEY" -H 'content-type: application/json'             --data '{"id":"prueba-clave-ci","estado":"prueba","archivos":0,"bytes":0,"detalle":{}}'             https://archivos-cola.cesarronier.workers.dev/recibo)
+          echo "codigo de la cola: $codigo"
+          if [ "$codigo" != "200" ]; then
+            echo "la clave del aparato no fue aceptada por la cola" >&2
+            exit 1
+          fi
+
       - name: Llave de firma
         env:
           FIRMA_B64: ${{ secrets.ANDROID_SIGNING_B64 }}
