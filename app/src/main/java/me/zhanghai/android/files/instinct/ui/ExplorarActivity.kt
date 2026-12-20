@@ -1,6 +1,8 @@
 package me.zhanghai.android.files.instinct.ui
 
+import android.app.AlertDialog
 import android.os.Bundle
+import android.widget.EditText
 import android.text.format.Formatter
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -33,6 +35,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import me.zhanghai.android.files.instinct.CarpetaEstiloLocal
+import me.zhanghai.android.files.instinct.Papelera
 
 /**
  * La replica: Explorar, Carpeta abierta y Buscar, con la barra de pestanas abajo como en el
@@ -162,7 +165,20 @@ class ExplorarActivity : ComponentActivity() {
                                     estadoCarpeta = estadoCarpeta.copy(elementoHoja = elemento)
                                 },
                                 onCerrarHoja = { estadoCarpeta = estadoCarpeta.copy(elementoHoja = null) },
-                                onAccionHoja = { _, _ -> estadoCarpeta = estadoCarpeta.copy(elementoHoja = null) },
+                                onAccionHoja = { elemento, accion ->
+                                    estadoCarpeta = estadoCarpeta.copy(elementoHoja = null)
+                                    when (accion) {
+                                        AccionHojaArchivo.INFORMACION -> mostrarInformacion(elemento)
+                                        AccionHojaArchivo.RENOMBRAR -> pedirNombre(elemento) { nuevo ->
+                                            estadoCarpeta = estadoCarpeta(estadoCarpeta.rutaCarpeta)
+                                        }
+                                        AccionHojaArchivo.ELIMINAR -> {
+                                            Papelera.mover(File(elemento.ruta))
+                                            estadoCarpeta = estadoCarpeta(estadoCarpeta.rutaCarpeta)
+                                        }
+                                        else -> Unit
+                                    }
+                                },
                                 onAccionLoteCompartir = {},
                                 onAccionLoteMover = {},
                                 onAccionLoteKoofr = {},
@@ -262,6 +278,46 @@ class ExplorarActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    private fun mostrarInformacion(elemento: ElementoCarpetaUi) {
+        val archivo = File(elemento.ruta)
+        val formato = SimpleDateFormat("d MMM yyyy, HH:mm", Locale.getDefault())
+        val texto = buildString {
+            append("Nombre: ").append(elemento.nombre).append("\n\n")
+            append("Tipo: ").append(if (elemento.esCarpeta) "Carpeta" else elemento.extension.ifBlank { "Archivo" })
+            append("\n\n")
+            if (!elemento.esCarpeta) {
+                append("Tamano: ").append(Formatter.formatShortFileSize(this@ExplorarActivity, archivo.length()))
+                append("\n\n")
+            }
+            append("Modificado: ").append(formato.format(Date(archivo.lastModified()))).append("\n\n")
+            append("Ruta: ").append(archivo.parent ?: "")
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Informacion")
+            .setMessage(texto)
+            .setPositiveButton("Listo", null)
+            .show()
+    }
+
+    private fun pedirNombre(elemento: ElementoCarpetaUi, alTerminar: (String) -> Unit) {
+        val campo = EditText(this)
+        campo.setText(elemento.nombre)
+        AlertDialog.Builder(this)
+            .setTitle("Renombrar")
+            .setView(campo)
+            .setPositiveButton("Renombrar") { _, _ ->
+                val nuevo = campo.text.toString().trim()
+                if (nuevo.isNotEmpty() && nuevo != elemento.nombre) {
+                    val origen = File(elemento.ruta)
+                    val destino = File(origen.parentFile, nuevo)
+                    if (!destino.exists()) origen.renameTo(destino)
+                    alTerminar(nuevo)
+                }
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
     }
 
     private fun estadoInicial(): EstadoExplorarUi = EstadoExplorarUi(
